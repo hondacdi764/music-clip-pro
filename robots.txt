@@ -1,5 +1,0 @@
-
-User-agent: *
-Allow: /
-
-Sitemap: https://hondacdi764.github.io/music-clip-pro/sitemap.xml
