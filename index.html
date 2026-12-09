@@ -1,553 +1,284 @@
 
+
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="موزیک کلیپ Pro؛ جستجوی آهنگ، خواننده و متن ترانه، بیوگرافی و پیش‌نمایش موسیقی.">
-<title>موزیک کلیپ Pro | موزیک یاب حرفه‌ای</title>
-
+<title>🎧موزیک کلیپ Pro🎬 | موزیک‌یاب حرفه‌ای</title>
+<meta name="description" content="موزیک کلیپ Pro | جست‌وجو و پخش آهنگ و موزیک‌ویدیو">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <style>
-:root{
- --bg:#090909;--panel:#141414;--panel2:#1c1c1c;
- --gold:#d9ad54;--gold2:#f5d58b;--text:#fff;
- --muted:#aaa;--border:#30271a;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Tahoma,Arial,sans-serif;
-}
-button,input{font-family:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.header{
- padding:22px 15px;text-align:center;
- background:linear-gradient(140deg,#17130b,#080808 70%);
- border-bottom:1px solid var(--border);
-}
-.logo{font-size:27px;font-weight:900;color:var(--gold2)}
-.header p{color:var(--muted);font-size:13px}
-.container{max-width:950px;margin:auto;padding:17px}
-.hero{
- text-align:center;padding:30px 12px 20px;
-}
-.hero h1{font-size:27px;color:var(--gold2);margin:8px 0}
-.hero p{color:var(--muted);font-size:13px;line-height:2}
-.searchbox{
- background:var(--panel);border:1px solid var(--border);
- border-radius:20px;padding:15px;margin-top:15px;
-}
-.modes{display:flex;gap:7px;overflow-x:auto;padding-bottom:12px}
-.mode{
- flex-shrink:0;border:1px solid #393027;
- color:#ddd;background:#202020;padding:10px 14px;
- border-radius:12px;font-size:12px;
-}
-.mode.active{background:var(--gold);color:#111;font-weight:bold}
-.searchrow{display:flex;gap:8px}
-.searchrow input{
- width:100%;min-width:0;background:#090909;
- border:1px solid #393027;color:white;
- padding:15px;border-radius:12px;outline:none;
-}
-.searchrow input:focus{border-color:var(--gold)}
-.goldbtn{
- background:linear-gradient(120deg,#f4d48a,#b98732);
- border:0;border-radius:12px;padding:0 20px;
- color:#15100a;font-weight:bold;white-space:nowrap;
-}
-.hint{color:#999;font-size:11px;line-height:2;margin-top:10px}
-.section{margin-top:27px}
-.section-title{
- display:flex;align-items:center;justify-content:space-between;
- border-right:3px solid var(--gold);padding-right:10px;
- margin-bottom:15px;font-size:17px;
-}
-.section-title small{font-size:11px;color:var(--muted);font-weight:normal}
-.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:16px;padding:11px;min-width:0;
-}
-.tracktop{display:flex;gap:11px;align-items:center}
-.cover{
- width:86px;height:86px;object-fit:cover;border-radius:12px;
- background:#28221a;flex-shrink:0;
-}
-.trackinfo{min-width:0;flex:1}
-.trackinfo h3{font-size:14px;margin:0 0 8px;line-height:1.8}
-.trackinfo p{font-size:11px;color:var(--muted);margin:0;line-height:1.8}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.smallbtn{
- background:#26221b;border:1px solid #44351f;
- color:var(--gold2);padding:9px 10px;border-radius:9px;
- font-size:11px;
-}
-.smallbtn.play{background:var(--gold);color:#111;border:0}
-.favorite{margin-right:auto;font-size:17px}
-audio{width:100%;height:34px;margin-top:10px}
-.empty{
- background:var(--panel);border:1px dashed #51432d;
- border-radius:15px;padding:25px;text-align:center;
- color:var(--muted);font-size:13px;line-height:2.2;
-}
-.panel{
- background:var(--panel);border:1px solid var(--border);
- border-radius:17px;padding:17px;
-}
-.panel p{font-size:13px;color:#ccc;line-height:2}
-.artistbox{display:flex;gap:14px;align-items:center}
-.artistbox img{width:90px;height:90px;object-fit:cover;border-radius:50%}
-.artistbox h3{color:var(--gold2)}
-.upload{
- display:block;border:1px dashed var(--gold);
- border-radius:15px;padding:20px;text-align:center;
- color:var(--gold2);cursor:pointer;line-height:2;
-}
-.upload input{display:none}
-.nav{
- display:flex;gap:8px;overflow-x:auto;margin-top:22px;
-}
-.nav button{
- flex-shrink:0;background:#1a1a1a;color:#ddd;
- border:1px solid var(--border);padding:11px 14px;
- border-radius:11px;font-size:12px;
-}
-.nav button.active{background:#d9ad54;color:#111}
-.footer{
- text-align:center;color:#777;font-size:11px;
- padding:30px 10px;line-height:2.2;
-}
-.membership{
- display:block;text-align:center;background:#17130b;
- border:1px solid var(--gold);color:var(--gold2);
- border-radius:14px;padding:15px;margin-top:22px;
-}
-.loading{text-align:center;color:var(--gold2);padding:20px}
-@media(max-width:600px){
- .results{grid-template-columns:1fr}
- .hero h1{font-size:23px}
- .searchrow .goldbtn{padding:0 14px;font-size:12px}
-}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Vazirmatn,Tahoma,sans-serif}
+body{background:#0b0e1a;color:#fff;min-height:100vh;line-height:1.8}
+.container{max-width:1100px;margin:auto;padding:0 18px}
+.header{position:sticky;top:0;z-index:50;background:rgba(11,14,26,.92);backdrop-filter:blur(12px);border-bottom:1px solid #22284a}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;gap:12px}
+.logo{font-weight:900;font-size:18px}
+.logo span{background:linear-gradient(90deg,#ff2e7e,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{display:flex;gap:18px;font-size:14px}
+.nav a{color:#c7cbe5;text-decoration:none}
+.nav a:hover{color:#fff}
+.btn-channel{background:linear-gradient(135deg,#229ed9,#7b5cff);color:#fff;text-decoration:none;padding:10px 22px;border-radius:50px;font-weight:800;display:inline-block;box-shadow:0 8px 25px rgba(34,158,217,.4);border:none;cursor:pointer}
+.btn-channel.small{font-size:13px;padding:8px 16px}
+.btn-channel.big{font-size:17px;padding:14px 34px;margin-top:10px}
+.hero{text-align:center;padding:55px 18px 20px}
+.hero-badge{display:inline-block;background:#1a2040;border:1px solid #2d3768;padding:5px 16px;border-radius:50px;font-size:13px;color:#9fb0ff;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,5vw,52px);font-weight:900;background:linear-gradient(90deg,#ff2e7e,#ffb300,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent;margin:8px 0}
+.subtitle{color:#b9bede;margin-bottom:22px}
+.search-box{display:flex;gap:10px;max-width:650px;margin:auto;background:#151a33;padding:8px;border-radius:60px;border:1px solid #2b3463}
+.search-box input{flex:1;background:transparent;border:none;outline:none;color:#fff;padding:12px 18px;font-size:16px}
+.search-box button{background:linear-gradient(135deg,#ff2e7e,#ff7a00);border:none;color:#fff;padding:12px 28px;border-radius:50px;font-weight:800;cursor:pointer;font-size:15px}
+.tabs{display:flex;gap:10px;justify-content:center;margin:20px 0 10px}
+.tab{background:#161c3a;border:1px solid #2c3566;color:#cdd3f5;padding:8px 22px;border-radius:50px;cursor:pointer}
+.tab.active{background:#fff;color:#111;font-weight:800}
+.quick-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.quick-tags button{background:#1c2348;border:1px solid #2e3870;color:#dbe0ff;border-radius:50px;padding:6px 15px;font-size:13px;cursor:pointer}
+.channel-note{color:#8b91b5;font-size:13px;margin-top:8px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,#171d3d,#10142c);border:1px solid #262e60;border-radius:18px;overflow:hidden;position:relative}
+.card img{width:100%;height:230px;object-fit:cover;display:block}
+.card-body{padding:12px 14px 14px}
+.card-body h3{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-body p{font-size:13px;color:#9aa0c7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 10px}
+.card-actions{display:flex;gap:8px}
+.play-btn{flex:1;background:#fff;color:#111;border:none;border-radius:10px;padding:8px;font-weight:800;cursor:pointer}
+.fav-btn{background:#232b5a;border:none;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:16px}
+.dl-btn{background:#0f5132;color:#fff;text-decoration:none;border-radius:10px;padding:8px 12px;font-size:14px;display:flex;align-items:center}
+.join-card{display:flex;gap:20px;align-items:center;background:linear-gradient(135deg,#151b3f,#3a1650,#0e3a4a);border:1px solid #3b447e;border-radius:24px;padding:28px;margin-top:36px;margin-bottom:30px}
+.join-text{flex:1}
+.join-text ul{list-style:none;margin:12px 0;color:#d3d7f5;font-size:14px}
+.join-visual{font-size:70px;text-align:center;line-height:1.2}
+.player{position:fixed;bottom:12px;left:12px;right:12px;max-width:900px;margin:auto;background:rgba(20,25,55,.97);border:1px solid #3a4480;border-radius:16px;display:flex;align-items:center;gap:12px;padding:10px 14px;z-index:100}
+.player img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.p-info{flex:1;min-width:0}
+.p-info strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-info span{font-size:12px;color:#9aa0c7}
+.player audio{flex:2;max-width:420px}
+#pClose,.ghost-btn{background:#242c5e;color:#fff;border:none;border-radius:10px;padding:8px 12px;cursor:pointer}
+.loading{text-align:center;padding:30px;color:#9aa0c7}
+.spinner{width:42px;height:42px;border:4px solid #2a3468;border-top-color:#ff2e7e;border-radius:50%;margin:auto;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+.empty{color:#8b91b5;background:#131839;border:1px dashed #2d3768;padding:18px;border-radius:14px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal-box{background:#141936;border:1px solid #333c7a;border-radius:18px;padding:16px;max-width:700px;width:100%}
+.modal-box video{width:100%;border-radius:12px;background:#000;max-height:60vh}
+#vClose{background:#ff2e7e;border:none;color:#fff;padding:8px 18px;border-radius:10px;margin-bottom:10px;cursor:pointer}
+footer{text-align:center;padding:26px;color:#7d84ad;font-size:13px;border-top:1px solid #1e254d;margin-top:20px}
+footer a{color:#5fb9ff}
+@media(max-width:700px){.nav{display:none}.join-card{flex-direction:column}.player{flex-wrap:wrap}.player audio{flex-basis:100%;max-width:100%}.search-box{flex-direction:column;border-radius:18px}.search-box button{border-radius:12px}}
 </style>
 </head>
-
 <body>
-
 <header class="header">
- <div class="logo">『🎧』موزیک کلیپ Pro『🎬』</div>
- <p>دنیای جستجو و کشف موسیقی</p>
+<div class="container header-inner">
+<div class="logo">🎧موزیک کلیپ <span>Pro</span>🎬</div>
+<nav class="nav">
+<a href="#home">خانه</a>
+<a href="#results-section">جست‌وجو</a>
+<a href="#favs">علاقه‌مندی‌ها</a>
+<a href="#join">کانال ما</a>
+</nav>
+<a class="btn-channel small" href="https://t.me/Music_Clip_Pro" target="_blank" rel="noopener">عضویت در کانال 📢</a>
+</div>
 </header>
-
-<main class="container">
-
- <section class="hero">
-  <h1>آهنگ مورد نظرت رو پیدا کن!</h1>
-  <p>نام آهنگ، خواننده یا بخشی از متن ترانه را وارد کن.</p>
- </section>
-
- <section class="searchbox">
-  <div class="modes">
-   <button class="mode active" data-mode="song">🎵 نام آهنگ</button>
-   <button class="mode" data-mode="artist">🎤 خواننده</button>
-   <button class="mode" data-mode="lyrics">📝 متن آهنگ</button>
-   <button class="mode" data-mode="link">🔗 لینک آهنگ</button>
-  </div>
-
-  <div class="searchrow">
-   <input id="query" placeholder="نام آهنگ یا خواننده را بنویس...">
-   <button class="goldbtn" id="searchBtn">جستجو</button>
-  </div>
-  <div class="hint" id="searchHint">
-   برای مثال: نام خواننده یا آهنگ را بنویس.
-  </div>
- </section>
-
- <div class="nav">
-  <button class="active" data-page="search">خانه</button>
-  <button data-page="favorites">❤️ علاقه‌مندی‌ها</button>
-  <button data-page="history">🕘 تاریخچه</button>
-  <button data-page="biography">🎤 بیوگرافی</button>
- </div>
-
- <section class="section" id="mainSection">
-  <div class="section-title">
-   <span id="resultTitle">نتایج جستجو</span>
-   <small id="resultCount"></small>
-  </div>
-  <div id="results">
-   <div class="empty">
-    🎶 به موزیک کلیپ Pro خوش آمدی
-    <br>برای شروع، اسم آهنگ یا خواننده را جستجو کن.
-   </div>
-  </div>
- </section>
-
- <section class="section">
-  <div class="section-title">🎧 پخش فایل از گوشی</div>
-  <div class="panel">
-   <label class="upload">
-    <input type="file" id="audioFile" accept="audio/*,video/*">
-    <span>📁 انتخاب فایل صوتی یا ویدیویی</span>
-    <div class="hint">فایل انتخاب‌شده فقط برای پخش محلی استفاده می‌شود؛ تشخیص خودکار آهنگ هنوز فعال نیست.</div>
-   </label>
-   <div id="localPlayer"></div>
-  </div>
- </section>
-
- <section class="section" id="bioSection">
-  <div class="section-title">🎤 بیوگرافی خواننده</div>
-  <div class="panel" id="bioContent">
-   <p>بعد از جستجوی خواننده یا انتخاب یک آهنگ، در صورت موجود بودن اطلاعات، بیوگرافی نمایش داده می‌شود.</p>
-  </div>
- </section>
-
- <a class="membership" href="https://rubika.ir/Music_Clip_Pro" target="_blank" rel="noopener">
-  ✨ عضویت در کانال موزیک کلیپ Pro
- </a>
-
+<main id="home">
+<section class="hero container">
+<div class="hero-badge">نسخه حرفه‌ای • سریع • رایگان</div>
+<h1>🎧موزیک کلیپ Pro🎬</h1>
+<p class="subtitle">موزیک‌یاب حرفه‌ای | جست‌وجو کن، گوش بده، ببین و ذخیره کن</p>
+<div class="search-box">
+<input id="searchInput" type="text" placeholder="نام خواننده یا آهنگ... مثل شادمهر، ابی، هایده..." autocomplete="off">
+<button id="searchBtn">🔍 جست‌وجو</button>
+</div>
+<div class="tabs">
+<button class="tab active" data-entity="musicTrack">🎵 آهنگ</button>
+<button class="tab" data-entity="musicVideo">🎬 موزیک‌ویدیو</button>
+<button class="tab" data-entity="all">✨ همه</button>
+</div>
+<div class="quick-tags">
+<button>شادمهر عقیلی</button>
+<button>ابی</button>
+<button>گوگوش</button>
+<button>هایده</button>
+<button>آرش</button>
+<button>Top Hits 2025</button>
+</div>
+<div class="hero-actions">
+<a class="btn-channel big" href="https://t.me/Music_Clip_Pro" target="_blank" rel="noopener">📢 عضویت در کانال Music_Clip_Pro</a>
+<p class="channel-note">آیدی کانال: Music_Clip_Pro@ | جدیدترین‌ها هر روز داخل کانال</p>
+</div>
+</section>
+<section id="results-section" class="container">
+<div class="section-head">
+<h2 id="resultTitle">🔥 پیشنهادهای داغ</h2>
+<span id="resultCount"></span>
+</div>
+<div id="loading" class="loading hidden"><div class="spinner"></div><p>در حال جست‌وجو...</p></div>
+<div id="results" class="grid"></div>
+</section>
+<section id="favs" class="container">
+<div class="section-head">
+<h2>❤️ علاقه‌مندی‌های من</h2>
+<button id="clearFavs" class="ghost-btn">پاک کردن همه</button>
+</div>
+<div id="favList" class="grid"></div>
+<p id="favEmpty" class="empty">هنوز چیزی ذخیره نکردی! روی قلب 🤍 هر آهنگ بزن تا اینجا ذخیره شود.</p>
+</section>
+<section id="join" class="container join-card">
+<div class="join-text">
+<h2>📢 هنوز عضو کانال نشدی؟</h2>
+<p>دانلود مستقیم، ریمیکس‌های جدید و کلیپ‌های ترند فقط داخل کانال منتشر می‌شود. همین الان عضو شو!</p>
+<ul>
+<li>✅ دانلود مستقیم و پرسرعت</li>
+<li>✅ بدون تبلیغ و کاملا رایگان</li>
+<li>✅ درخواست آهنگ اختصاصی</li>
+</ul>
+<a class="btn-channel big" href="https://t.me/Music_Clip_Pro" target="_blank" rel="noopener">🚀 عضویت در کانال تلگرام</a>
+</div>
+<div class="join-visual">🎧<br>🎬</div>
+</section>
 </main>
-
-<footer class="footer">
- موزیک کلیپ Pro | جستجوی موسیقی با ظاهری متفاوت
- <br>اطلاعات موسیقی از سرویس‌های جستجوی عمومی دریافت می‌شود.
+<div id="player" class="player hidden">
+<img id="pCover" src="" alt="کاور">
+<div class="p-info">
+<strong id="pTitle">-</strong>
+<span id="pArtist">-</span>
+</div>
+<audio id="audio" controls preload="none"></audio>
+<button id="pClose">✕</button>
+</div>
+<div id="videoModal" class="modal hidden">
+<div class="modal-box">
+<button id="vClose">✕ بستن</button>
+<video id="vPlayer" controls playsinline></video>
+<h3 id="vTitle"></h3>
+</div>
+</div>
+<footer>
+<p>© 2026 🎧موزیک کلیپ Pro🎬 — برای عاشقان موسیقی</p>
+<a href="https://t.me/Music_Clip_Pro" target="_blank" rel="noopener">عضویت در کانال Music_Clip_Pro@</a>
 </footer>
-
 <script>
-const $ = id => document.getElementById(id);
-
-let mode = "song";
-let currentPage = "search";
-let currentTracks = [];
-let audioObjectUrl = null;
-
-const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[ch]));
-
-function getSaved(key){
- try{return JSON.parse(localStorage.getItem(key) || "[]")}
- catch{return []}
-}
-function save(key,data){
- localStorage.setItem(key,JSON.stringify(data));
-}
-
-document.querySelectorAll(".mode").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  document.querySelectorAll(".mode").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  mode=btn.dataset.mode;
-  const hints={
-   song:"نام آهنگ یا خواننده را بنویس.",
-   artist:"نام خواننده را وارد کن.",
-   lyrics:"یک قسمت از متن ترانه را وارد کن.",
-   link:"لینک Apple Music را وارد کن."
-  };
-  $("query").placeholder=hints[mode];
-  $("searchHint").textContent=hints[mode];
- });
+const CHANNEL_URL = "https://t.me/Music_Clip_Pro";
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const resultsBox = document.getElementById("results");
+const resultTitle = document.getElementById("resultTitle");
+const resultCount = document.getElementById("resultCount");
+const loading = document.getElementById("loading");
+let currentEntity = "musicTrack";
+document.querySelectorAll(".tab").forEach(t => {
+t.onclick = () => {
+document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+t.classList.add("active");
+currentEntity = t.dataset.entity;
+doSearch(searchInput.value.trim() || "persian pop");
+};
 });
-
-document.querySelectorAll(".nav button").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  showPage(btn.dataset.page);
- });
+document.querySelectorAll(".quick-tags button").forEach(b => {
+b.onclick = () => { searchInput.value = b.textContent; doSearch(b.textContent); };
 });
-
-$("searchBtn").addEventListener("click",search);
-$("query").addEventListener("keydown",e=>{
- if(e.key==="Enter")search();
+searchBtn.onclick = () => doSearch(searchInput.value.trim());
+searchInput.addEventListener("keydown", e => { if (e.key === "Enter") doSearch(searchInput.value.trim()); });
+async function doSearch(query) {
+if (!query) query = "persian pop";
+loading.classList.remove("hidden");
+resultsBox.innerHTML = "";
+resultTitle.textContent = "🔍 نتایج برای: " + query;
+try {
+let entities = currentEntity === "all"? "musicTrack,musicVideo": currentEntity;
+const res = await fetch("https://itunes.apple.com/search?term=" + encodeURIComponent(query) + "&media=music&entity=" + entities + "&limit=24&country=US");
+const data = await res.json();
+resultCount.textContent = data.resultCount + " نتیجه پیدا شد";
+if (!data.results.length) {
+resultsBox.innerHTML = "<p class='empty'>چیزی پیدا نشد! عبارت دیگری را امتحان کن.</p>";
+} else {
+data.results.forEach(item => resultsBox.appendChild(makeCard(item)));
+}
+} catch (e) {
+resultsBox.innerHTML = "<p class='empty'>خطا در اتصال! اینترنت را بررسی کن و دوباره تلاش کن.</p>";
+} finally {
+loading.classList.add("hidden");
+}
+}
+function makeCard(item) {
+const cover = (item.artworkUrl100 || "").replace("100x100bb", "600x600bb");
+const title = item.trackName || "بدون عنوان";
+const artist = item.artistName || "نامشخص";
+const album = item.collectionName || "";
+const div = document.createElement("div");
+div.className = "card";
+div.innerHTML = "<img loading='lazy' src='" + cover + "' alt='کاور'>" + "<div class='card-body'><h3>" + escapeHtml(title) + "</h3><p>" + escapeHtml(artist) + "</p>" + "<div class='card-actions'>" + "<button class='play-btn'>" + (item.kind === "music-video"? "▶️ پخش کلیپ": "▶️ پخش") + "</button>" + "<button class='fav-btn'>🤍</button>" + (item.previewUrl? "<a class='dl-btn' href='" + item.previewUrl + "' target='_blank' rel='noopener'>⬇️</a>": "") + "</div></div>";
+const favBtn = div.querySelector(".fav-btn");
+updateHeart(favBtn, title, artist);
+favBtn.onclick = () => toggleFav({ title, artist, album, cover, previewUrl: item.previewUrl || "", kind: item.kind || "" });
+div.querySelector(".play-btn").onclick = () => {
+if (item.kind === "music-video" && item.previewUrl) openVideo(item);
+else playAudio({ title, artist, cover, previewUrl: item.previewUrl });
+};
+return div;
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+const player = document.getElementById("player");
+const audio = document.getElementById("audio");
+function playAudio(obj) {
+if (!obj.previewUrl) { alert("پیش‌نمایش این آهنگ موجود نیست!"); return; }
+document.getElementById("pTitle").textContent = obj.title;
+document.getElementById("pArtist").textContent = obj.artist;
+document.getElementById("pCover").src = obj.cover;
+audio.src = obj.previewUrl;
+player.classList.remove("hidden");
+audio.play();
+}
+document.getElementById("pClose").onclick = () => { audio.pause(); player.classList.add("hidden"); };
+const videoModal = document.getElementById("videoModal");
+const vPlayer = document.getElementById("vPlayer");
+function openVideo(item) {
+document.getElementById("vTitle").textContent = item.trackName + " - " + item.artistName;
+vPlayer.src = item.previewUrl;
+videoModal.classList.remove("hidden");
+vPlayer.play();
+}
+document.getElementById("vClose").onclick = () => { vPlayer.pause(); videoModal.classList.add("hidden"); };
+videoModal.onclick = e => { if (e.target === videoModal) { vPlayer.pause(); videoModal.classList.add("hidden"); } };
+function getFavs(){ try { return JSON.parse(localStorage.getItem("mclip_favs") || "[]"); } catch { return []; } }
+function saveFavs(f){ localStorage.setItem("mclip_favs", JSON.stringify(f)); renderFavs(); }
+function toggleFav(obj){
+let f = getFavs();
+const i = f.findIndex(x => x.title === obj.title && x.artist === obj.artist);
+if (i >= 0) f.splice(i,1); else f.unshift(obj);
+saveFavs(f);
+refreshHearts();
+}
+function updateHeart(btn, title, artist){
+const f = getFavs();
+btn.textContent = f.some(x => x.title === title && x.artist === artist)? "❤️": "🤍";
+}
+function refreshHearts(){ renderFavs(); }
+function renderFavs(){
+const f = getFavs();
+const box = document.getElementById("favList");
+box.innerHTML = "";
+document.getElementById("favEmpty").style.display = f.length? "none": "block";
+f.forEach(item => {
+const d = document.createElement("div");
+d.className = "card";
+d.innerHTML = "<img src='" + item.cover + "'><div class='card-body'><h3>" + escapeHtml(item.title) + "</h3><p>" + escapeHtml(item.artist) + "</p><div class='card-actions'><button class='play-btn'>▶️ پخش</button><button class='fav-btn'>❌</button></div></div>";
+d.querySelector(".play-btn").onclick = () => {
+if (item.kind === "music-video") { vPlayer.src = item.previewUrl; document.getElementById("vTitle").textContent = item.title; videoModal.classList.remove("hidden"); vPlayer.play(); }
+else playAudio(item);
+};
+d.querySelector(".fav-btn").onclick = () => toggleFav(item);
+box.appendChild(d);
 });
-
-function showLoading(message="در حال جستجو..."){
- $("results").innerHTML='<div class="loading">'+escapeHTML(message)+'</div>';
 }
-
-function showEmpty(message){
- $("results").innerHTML='<div class="empty">'+escapeHTML(message)+'</div>';
- $("resultCount").textContent="";
-}
-
-async function search(){
- const q=$("query").value.trim();
- if(!q){showEmpty("لطفاً عبارت جستجو را وارد کن.");return;}
-
- saveHistory(q);
- showLoading();
-
- try{
-  if(mode==="link"){
-   await searchLink(q);
-   return;
-  }
-  if(mode==="lyrics"){
-   await searchLyrics(q);
-   return;
-  }
-  await searchMusic(q,mode);
- }catch(error){
-  console.error(error);
-  showEmpty("اتصال به سرویس جستجو برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.");
- }
-}
-
-async function searchMusic(q,type){
- let term=q;
-
- const url="https://itunes.apple.com/search?term="+encodeURIComponent(term)+
- "&entity=song&limit=30&country=US";
-
- const response=await fetch(url);
- if(!response.ok)throw new Error("iTunes error");
-
- const data=await response.json();
- let tracks=data.results || [];
-
- if(type==="artist"){
-  tracks=tracks.filter(t=>
-   (t.artistName||"").toLowerCase().includes(q.toLowerCase())
-  );
- }
-
- currentTracks=tracks.map(t=>({
-  id:String(t.trackId),
-  title:t.trackName,
-  artist:t.artistName,
-  album:t.collectionName,
-  image:t.artworkUrl100?.replace("100x100","500x500"),
-  preview:t.previewUrl,
-  artistId:t.artistId,
-  link:t.trackViewUrl
- }));
-
- renderTracks(currentTracks);
- if(currentTracks.length===0)showEmpty("آهنگی پیدا نشد. عبارت دیگری امتحان کن.");
-}
-
-async function searchLyrics(q){
- const response=await fetch("https://lrclib.net/api/search?q="+encodeURIComponent(q));
- if(!response.ok)throw new Error("Lyrics error");
- const data=await response.json();
-
- currentTracks=data.map((t,i)=>({
-  id:"lyrics-"+i,
-  title:t.trackName || "بدون عنوان",
-  artist:t.artistName || "خواننده نامشخص",
-  album:t.albumName || "",
-  image:"",
-  preview:"",
-  lyrics:t.syncedLyrics || t.plainLyrics || "",
-  duration:t.duration
- }));
-
- renderTracks(currentTracks);
- if(!currentTracks.length)showEmpty("نتیجه‌ای برای این متن پیدا نشد.");
-}
-
-async function searchLink(value){
- let id="";
- try{
-  const url=new URL(value);
-  if(!url.hostname.includes("apple.com")){
-   showEmpty("در این نسخه فقط لینک آهنگ Apple Music قابل جستجو است. لینک پست روبیکا هنوز پشتیبانی نمی‌شود.");
-   return;
-  }
-  id=url.pathname.match(/id(\d+)/)?.[1] || url.searchParams.get("i") || "";
- }catch{
-  showEmpty("لینک معتبر نیست. لطفاً لینک کامل Apple Music را وارد کن.");
-  return;
- }
-
- if(!id){showEmpty("شناسه آهنگ در لینک پیدا نشد.");return;}
-
- const response=await fetch("https://itunes.apple.com/lookup?id="+encodeURIComponent(id));
- if(!response.ok)throw new Error("Lookup error");
- const data=await response.json();
-
- currentTracks=(data.results||[]).map(t=>({
-  id:String(t.trackId),title:t.trackName,artist:t.artistName,
-  album:t.collectionName,image:t.artworkUrl100?.replace("100x100","500x500"),
-  preview:t.previewUrl,artistId:t.artistId,link:t.trackViewUrl
- }));
-
- renderTracks(currentTracks);
- if(!currentTracks.length)showEmpty("اطلاعاتی برای این لینک پیدا نشد.");
-}
-
-function renderTracks(tracks){
- $("resultTitle").textContent="نتایج جستجو";
- $("resultCount").textContent=tracks.length+" نتیجه";
-
- if(!tracks.length){showEmpty("نتیجه‌ای پیدا نشد.");return;}
-
- $("results").innerHTML='<div class="results">'+tracks.map(t=>{
-  const saved=getSaved("musicFavorites").some(x=>x.id===t.id);
-  const image=t.image || "https://placehold.co/300x300/211b12/d9ad54?text=MUSIC";
-
-  return `
-  <article class="card">
-   <div class="tracktop">
-    <img class="cover" src="${escapeHTML(image)}" alt="کاور آهنگ" loading="lazy">
-    <div class="trackinfo">
-     <h3>${escapeHTML(t.title)}</h3>
-     <p>🎤 ${escapeHTML(t.artist)}</p>
-     <p>${escapeHTML(t.album||"")}</p>
-    </div>
-   </div>
-   <div class="actions">
-    ${t.preview?'<button class="smallbtn play" data-play="'+escapeHTML(t.id)+'">▶ پخش</button>':''}
-    <button class="smallbtn" data-fav="${escapeHTML(t.id)}">${saved?"♥ ذخیره‌شده":"♡ علاقه‌مندی"}</button>
-    <button class="smallbtn" data-bio="${escapeHTML(t.artistId||"")}">بیوگرافی</button>
-    ${t.link?'<a class="smallbtn" href="'+escapeHTML(t.link)+'" target="_blank" rel="noopener">صفحه آهنگ</a>':''}
-    ${t.lyrics?'<button class="smallbtn" data-lyrics="'+escapeHTML(t.id)+'">متن آهنگ</button>':''}
-   </div>
-   <div id="player-${escapeHTML(t.id)}"></div>
-   ${t.lyrics?'<div class="hint" style="white-space:pre-wrap;display:none" id="lyrics-'+escapeHTML(t.id)+'">'+escapeHTML(t.lyrics)+'</div>':''}
-  </article>`;
- }).join("")+'</div>';
-
- $("results").querySelectorAll("[data-play]").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-   const t=tracks.find(x=>x.id===btn.dataset.play);
-   if(!t?.preview)return;
-   const box=$("player-"+t.id);
-   box.innerHTML='<audio controls autoplay src="'+escapeHTML(t.preview)+'"></audio>';
-  });
- });
-
- $("results").querySelectorAll("[data-fav]").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-   const t=tracks.find(x=>x.id===btn.dataset.fav);
-   toggleFavorite(t);
-   btn.textContent=getSaved("musicFavorites").some(x=>x.id===t.id)?"♥ ذخیره‌شده":"♡ علاقه‌مندی";
-  });
- });
-
- $("results").querySelectorAll("[data-bio]").forEach(btn=>{
-  btn.addEventListener("click",()=>loadBio(btn.dataset.bio));
- });
-
- $("results").querySelectorAll("[data-lyrics]").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-   const el=$("lyrics-"+btn.dataset.lyrics);
-   if(el)el.style.display=el.style.display==="none"?"block":"none";
-  });
- });
-}
-
-function toggleFavorite(track){
- if(!track)return;
- let list=getSaved("musicFavorites");
- if(list.some(x=>x.id===track.id)){
-  list=list.filter(x=>x.id!==track.id);
- }else{
-  list.unshift(track);
- }
- save("musicFavorites",list);
-}
-
-function saveHistory(q){
- let list=getSaved("musicHistory");
- list=[q,...list.filter(x=>x!==q)].slice(0,30);
- save("musicHistory",list);
-}
-
-async function loadBio(artistId){
- if(!artistId){$("bioContent").innerHTML="<p>شناسه خواننده موجود نیست.</p>";return;}
- $("bioContent").innerHTML="<p>در حال دریافت اطلاعات خواننده...</p>";
-
- try{
-  const response=await fetch("https://itunes.apple.com/lookup?id="+encodeURIComponent(artistId)+"&entity=album");
-  const data=await response.json();
-  const artist=data.results?.[0];
-
-  if(!artist){
-   $("bioContent").innerHTML="<p>اطلاعاتی برای این خواننده پیدا نشد.</p>";
-   return;
-  }
-
-  $("bioContent").innerHTML=`
-   <div class="artistbox">
-    <div>
-     <h3>${escapeHTML(artist.artistName)}</h3>
-     <p>سبک موسیقی: ${escapeHTML(artist.primaryGenreName||"نامشخص")}</p>
-     <p>کشور فروشگاه: ${escapeHTML(artist.country||"نامشخص")}</p>
-    </div>
-   </div>
-   <p>برای مشاهده اطلاعات بیشتر و آثار این خواننده، صفحه رسمی او را در Apple Music باز کن.</p>
-   <a class="smallbtn" href="${escapeHTML(artist.artistLinkUrl||"#")}" target="_blank" rel="noopener">مشاهده صفحه خواننده</a>
-  `;
-  $("bioSection").scrollIntoView({behavior:"smooth"});
- }catch{
-  $("bioContent").innerHTML="<p>دریافت اطلاعات خواننده ناموفق بود.</p>";
- }
-}
-
-function showPage(page){
- currentPage=page;
- if(page==="search"){
-  $("resultTitle").textContent="نتایج جستجو";
-  if(currentTracks.length)renderTracks(currentTracks);
-  else showEmpty("برای جستجوی آهنگ از کادر بالا استفاده کن.");
- }
- if(page==="favorites"){
-  $("resultTitle").textContent="علاقه‌مندی‌های من";
-  renderTracks(getSaved("musicFavorites"));
- }
- if(page==="history"){
-  $("resultTitle").textContent="تاریخچه جستجو";
-  const list=getSaved("musicHistory");
-  $("resultCount").textContent=list.length+" جستجو";
-  if(!list.length){showEmpty("هنوز جستجویی ثبت نشده است.");return;}
-  $("results").innerHTML='<div class="panel">'+list.map(x=>
-   '<p>🔎 <button class="smallbtn" data-history="'+escapeHTML(x)+'">'+escapeHTML(x)+'</button></p>'
-  ).join("")+'<button class="smallbtn" id="clearHistory">پاک کردن تاریخچه</button></div>';
-  $("results").querySelectorAll("[data-history]").forEach(btn=>{
-   btn.addEventListener("click",()=>{
-    $("query").value=btn.dataset.history;
-    mode="song";
-    search();
-   });
-  });
-  $("clearHistory").addEventListener("click",()=>{
-   save("musicHistory",[]);
-   showPage("history");
-  });
- }
- if(page==="biography"){
-  $("resultTitle").textContent="بیوگرافی خواننده";
-  showEmpty("برای مشاهده اطلاعات خواننده، ابتدا یک آهنگ جستجو کن و دکمه بیوگرافی را بزن.");
-  $("bioSection").scrollIntoView({behavior:"smooth"});
- }
-}
-
-$("audioFile").addEventListener("change",e=>{
- const file=e.target.files[0];
- if(!file)return;
-
- if(audioObjectUrl)URL.revokeObjectURL(audioObjectUrl);
- audioObjectUrl=URL.createObjectURL(file);
-
- const isAudio=file.type.startsWith("audio/");
- if(!isAudio){
-  $("localPlayer").innerHTML="<p class='hint'>این فایل ویدیویی است. در این نسخه امکان استخراج صدای ویدیو وجود ندارد.</p>";
-  return;
- }
-
- $("localPlayer").innerHTML=`
-  <p>${escapeHTML(file.name)}</p>
-  <audio controls style="width:100%" src="${audioObjectUrl}"></audio>
-  <p class="hint">این پخش‌کننده فقط فایل را در گوشی تو پخش می‌کند و هنوز آهنگ را شناسایی نمی‌کند.</p>
- `;
-});
+document.getElementById("clearFavs").onclick = () => { localStorage.removeItem("mclip_favs"); renderFavs(); };
+renderFavs();
+doSearch("persian pop");
 </script>
-
 </body>
 </html>
-
-
