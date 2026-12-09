@@ -1,284 +1,252 @@
-
-
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎧موزیک کلیپ Pro🎬 | موزیک‌یاب حرفه‌ای</title>
-<meta name="description" content="موزیک کلیپ Pro | جست‌وجو و پخش آهنگ و موزیک‌ویدیو">
+<title>🎧 موزیک کلیپ Pro 🎬 | موزیک‌یاب حرفه‌ای</title>
+<meta name="description" content="موزیک کلیپ Pro | جست‌وجو و پخش حرفه‌ای آهنگ و موزیک‌ویدیو + کانال روبیکا">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Vazirmatn,Tahoma,sans-serif}
-body{background:#0b0e1a;color:#fff;min-height:100vh;line-height:1.8}
-.container{max-width:1100px;margin:auto;padding:0 18px}
-.header{position:sticky;top:0;z-index:50;background:rgba(11,14,26,.92);backdrop-filter:blur(12px);border-bottom:1px solid #22284a}
-.header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;gap:12px}
+:root{--bg:#0b0e1a;--card:#161c3d;--line:#2b3468;--txt:#fff;--muted:#9aa0c7;--pink:#ff2e7e;--purple:#7b5cff;--rubika:#5b2be0;--rubika2:#a855f7}
+body{background:radial-gradient(800px 400px at 80% -50px,#2b1a5e 0%,transparent 60%),radial-gradient(700px 400px at 10% 0%,#4a1235 0%,transparent 60%),var(--bg);color:var(--txt);min-height:100vh;line-height:1.9}
+.container{max-width:1120px;margin:auto;padding:0 18px}
+.header{position:sticky;top:0;z-index:60;background:rgba(11,14,26,.92);backdrop-filter:blur(14px);border-bottom:1px solid #22284a}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:10px}
 .logo{font-weight:900;font-size:18px}
-.logo span{background:linear-gradient(90deg,#ff2e7e,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav{display:flex;gap:18px;font-size:14px}
+.logo span{background:linear-gradient(90deg,var(--pink),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{display:flex;gap:16px;font-size:14px}
 .nav a{color:#c7cbe5;text-decoration:none}
 .nav a:hover{color:#fff}
-.btn-channel{background:linear-gradient(135deg,#229ed9,#7b5cff);color:#fff;text-decoration:none;padding:10px 22px;border-radius:50px;font-weight:800;display:inline-block;box-shadow:0 8px 25px rgba(34,158,217,.4);border:none;cursor:pointer}
-.btn-channel.small{font-size:13px;padding:8px 16px}
-.btn-channel.big{font-size:17px;padding:14px 34px;margin-top:10px}
-.hero{text-align:center;padding:55px 18px 20px}
-.hero-badge{display:inline-block;background:#1a2040;border:1px solid #2d3768;padding:5px 16px;border-radius:50px;font-size:13px;color:#9fb0ff;margin-bottom:14px}
-.hero h1{font-size:clamp(28px,5vw,52px);font-weight:900;background:linear-gradient(90deg,#ff2e7e,#ffb300,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent;margin:8px 0}
-.subtitle{color:#b9bede;margin-bottom:22px}
-.search-box{display:flex;gap:10px;max-width:650px;margin:auto;background:#151a33;padding:8px;border-radius:60px;border:1px solid #2b3463}
+.btn{display:inline-block;border:none;cursor:pointer;text-decoration:none;font-weight:800;border-radius:50px;transition:.2s}
+.btn-rubika{background:linear-gradient(135deg,var(--rubika),var(--rubika2),var(--pink));color:#fff;padding:10px 22px;box-shadow:0 8px 28px rgba(91,43,224,.5);animation:pulse 2.2s infinite}
+.btn-rubika.small{font-size:13px;padding:8px 16px}
+.btn-rubika.big{font-size:17px;padding:14px 32px;margin-top:12px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.hero{text-align:center;padding:52px 18px 10px}
+.badge{display:inline-block;background:#1a2040;border:1px solid #33407a;padding:5px 16px;border-radius:50px;font-size:13px;color:#b9c2ff;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,5.5vw,56px);font-weight:900;background:linear-gradient(90deg,#ff2e7e,#ffb300,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{color:#b9bede;margin:6px 0 20px}
+.search-box{display:flex;gap:10px;max-width:680px;margin:auto;background:#141a38;padding:8px;border-radius:60px;border:1px solid #2e3870;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .search-box input{flex:1;background:transparent;border:none;outline:none;color:#fff;padding:12px 18px;font-size:16px}
-.search-box button{background:linear-gradient(135deg,#ff2e7e,#ff7a00);border:none;color:#fff;padding:12px 28px;border-radius:50px;font-weight:800;cursor:pointer;font-size:15px}
-.tabs{display:flex;gap:10px;justify-content:center;margin:20px 0 10px}
-.tab{background:#161c3a;border:1px solid #2c3566;color:#cdd3f5;padding:8px 22px;border-radius:50px;cursor:pointer}
+.search-box button{background:linear-gradient(135deg,#ff2e7e,#ff7a00);color:#fff;border:none;padding:12px 28px;border-radius:50px;font-weight:800;cursor:pointer;font-size:15px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 6px;align-items:center}
+.tab{background:#161c3a;border:1px solid #2c3566;color:#cdd3f5;padding:8px 20px;border-radius:50px;cursor:pointer;font-size:14px}
 .tab.active{background:#fff;color:#111;font-weight:800}
-.quick-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
-.quick-tags button{background:#1c2348;border:1px solid #2e3870;color:#dbe0ff;border-radius:50px;padding:6px 15px;font-size:13px;cursor:pointer}
-.channel-note{color:#8b91b5;font-size:13px;margin-top:8px}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{background:linear-gradient(180deg,#171d3d,#10142c);border:1px solid #262e60;border-radius:18px;overflow:hidden;position:relative}
-.card img{width:100%;height:230px;object-fit:cover;display:block}
-.card-body{padding:12px 14px 14px}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.tools select,.tools button{background:#1a2148;border:1px solid #2d3768;color:#dbe0ff;border-radius:12px;padding:7px 14px;font-size:13px;cursor:pointer}
+.quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.quick button{background:#1c2348;border:1px solid #2e3870;color:#dbe0ff;border-radius:50px;padding:6px 15px;font-size:13px;cursor:pointer}
+.quick button:hover{background:#2b356f}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}
+.feat{background:linear-gradient(180deg,#171d42,#101430);border:1px solid #2a3366;border-radius:16px;padding:14px;text-align:center;font-size:14px}
+.feat b{display:block;font-size:15px;margin-bottom:4px}
+.feat span{color:var(--muted);font-size:13px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px;gap:10px}
+.section-head h2{font-size:19px}
+#resultCount,.muted{color:#8b91b5;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.grid.list{grid-template-columns:1fr}
+.grid.list .card{display:flex;align-items:center}
+.grid.list .card img{width:90px;height:90px;border-radius:14px;margin:10px}
+.card{background:linear-gradient(180deg,#181e44,#0f1330);border:1px solid #283164;border-radius:18px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--pink)}
+.card img{width:100%;height:225px;object-fit:cover;display:block;background:#222}
+.card-body{padding:11px 13px 13px;flex:1;min-width:0}
 .card-body h3{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card-body p{font-size:13px;color:#9aa0c7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 10px}
-.card-actions{display:flex;gap:8px}
-.play-btn{flex:1;background:#fff;color:#111;border:none;border-radius:10px;padding:8px;font-weight:800;cursor:pointer}
-.fav-btn{background:#232b5a;border:none;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:16px}
-.dl-btn{background:#0f5132;color:#fff;text-decoration:none;border-radius:10px;padding:8px 12px;font-size:14px;display:flex;align-items:center}
-.join-card{display:flex;gap:20px;align-items:center;background:linear-gradient(135deg,#151b3f,#3a1650,#0e3a4a);border:1px solid #3b447e;border-radius:24px;padding:28px;margin-top:36px;margin-bottom:30px}
+.card-body p{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 8px}
+.meta{font-size:12px;color:#7d84ad;margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap}
+.row-btns{display:flex;gap:6px;flex-wrap:wrap}
+.abtn{border:none;border-radius:10px;padding:7px 11px;font-size:13px;cursor:pointer;font-weight:700}
+.play{background:#fff;color:#111;flex:1}
+.fav{background:#232b5a;color:#fff}
+.share{background:#123a5b;color:#9fd8ff}
+.dl{background:#0f5132;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.lyric{background:#3a2a10;color:#ffd88a;text-decoration:none;display:inline-flex;align-items:center}
+.join{display:flex;gap:20px;align-items:center;background:linear-gradient(135deg,#1a1350,#4a1658 50%,#0e3a4a);border:1px solid #4a4fa0;border-radius:24px;padding:26px;margin:34px 0 10px}
 .join-text{flex:1}
-.join-text ul{list-style:none;margin:12px 0;color:#d3d7f5;font-size:14px}
-.join-visual{font-size:70px;text-align:center;line-height:1.2}
-.player{position:fixed;bottom:12px;left:12px;right:12px;max-width:900px;margin:auto;background:rgba(20,25,55,.97);border:1px solid #3a4480;border-radius:16px;display:flex;align-items:center;gap:12px;padding:10px 14px;z-index:100}
-.player img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.join-text ul{list-style:none;margin:10px 0;color:#d9ddff;font-size:14px}
+.join-visual{font-size:72px;text-align:center;line-height:1.15}
+.copybox{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.copybox code{background:rgba(0,0,0,.4);border:1px solid #ffffff33;padding:8px 12px;border-radius:10px;font-size:13px;direction:ltr}
+#copyBtn{background:#fff;color:#111;border:none;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:800}
+.floating{position:fixed;left:14px;bottom:108px;z-index:70}
+.floating a{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#5b2be0,#a855f7);color:#fff;text-decoration:none;padding:12px 18px;border-radius:50px;font-weight:900;font-size:14px;box-shadow:0 12px 32px rgba(91,43,224,.6)}
+.player{position:fixed;bottom:10px;left:10px;right:10px;max-width:960px;margin:auto;background:rgba(18,23,55,.98);border:1px solid #3d468a;border-radius:18px;padding:10px 12px;z-index:80;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.p-top{display:flex;align-items:center;gap:10px}
+.player img{width:54px;height:54px;border-radius:12px;object-fit:cover}
 .p-info{flex:1;min-width:0}
 .p-info strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p-info span{font-size:12px;color:#9aa0c7}
-.player audio{flex:2;max-width:420px}
-#pClose,.ghost-btn{background:#242c5e;color:#fff;border:none;border-radius:10px;padding:8px 12px;cursor:pointer}
-.loading{text-align:center;padding:30px;color:#9aa0c7}
+.p-info span{font-size:12px;color:var(--muted)}
+.eq{display:flex;gap:3px;align-items:end;height:18px}
+.eq i{width:4px;background:linear-gradient(#ff2e7e,#7b5cff);border-radius:2px;height:6px}
+.playing .eq i{animation:eq .7s infinite alternate}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}
+@keyframes eq{from{height:5px}to{height:18px}}
+.ctrls{display:flex;gap:6px;align-items:center}
+.cbtn{background:#242c5e;color:#fff;border:none;border-radius:10px;padding:8px 11px;cursor:pointer;font-size:15px}
+.cbtn.on{background:#ff2e7e}
+.cbtn.main{background:#fff;color:#111;font-size:18px;padding:8px 14px}
+.progress{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:#aab}
+#bar{flex:1;height:6px;background:#2a3366;border-radius:99px;cursor:pointer;position:relative;overflow:hidden}
+#fill{height:100%;width:0%;background:linear-gradient(90deg,#ff2e7e,#7b5cff)}
+#vol{width:90px;accent-color:#ff2e7e}
+#queueList{max-height:150px;overflow:auto;margin-top:8px;display:none;background:#0f1440;border-radius:10px;padding:6px;font-size:13px}
+#queueList div{padding:6px 8px;border-radius:8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#queueList div.cur{background:#26306e}
+.loading{text-align:center;padding:28px;color:var(--muted)}
 .spinner{width:42px;height:42px;border:4px solid #2a3468;border-top-color:#ff2e7e;border-radius:50%;margin:auto;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hidden{display:none!important}
-.empty{color:#8b91b5;background:#131839;border:1px dashed #2d3768;padding:18px;border-radius:14px;text-align:center}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}
-.modal-box{background:#141936;border:1px solid #333c7a;border-radius:18px;padding:16px;max-width:700px;width:100%}
+.empty{color:#8b91b5;background:#131839;border:1px dashed #2d3768;padding:16px;border-radius:14px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;z-index:200;padding:14px}
+.modal-box{background:#141a45;border:1px solid #3a448a;border-radius:18px;padding:16px;max-width:700px;width:100%;text-align:center}
 .modal-box video{width:100%;border-radius:12px;background:#000;max-height:60vh}
-#vClose{background:#ff2e7e;border:none;color:#fff;padding:8px 18px;border-radius:10px;margin-bottom:10px;cursor:pointer}
-footer{text-align:center;padding:26px;color:#7d84ad;font-size:13px;border-top:1px solid #1e254d;margin-top:20px}
-footer a{color:#5fb9ff}
-@media(max-width:700px){.nav{display:none}.join-card{flex-direction:column}.player{flex-wrap:wrap}.player audio{flex-basis:100%;max-width:100%}.search-box{flex-direction:column;border-radius:18px}.search-box button{border-radius:12px}}
+#vClose,#rClose{background:#ff2e7e;border:none;color:#fff;padding:8px 18px;border-radius:10px;margin-bottom:10px;cursor:pointer;font-weight:800}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 20px;border-radius:50px;font-size:14px;font-weight:800;z-index:300;display:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+footer{text-align:center;padding:24px;color:#7d84ad;font-size:13px;border-top:1px solid #1e254d;margin-top:22px}
+footer a{color:#c084fc;font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.nav{display:none}.join{flex-direction:column}.two{grid-template-columns:1fr}.floating{bottom:168px}.search-box{flex-direction:column;border-radius:18px}.search-box button{border-radius:12px}.p-top{flex-wrap:wrap}}
 </style>
 </head>
 <body>
+<div id="toast"></div>
 <header class="header">
 <div class="container header-inner">
-<div class="logo">🎧موزیک کلیپ <span>Pro</span>🎬</div>
-<nav class="nav">
-<a href="#home">خانه</a>
-<a href="#results-section">جست‌وجو</a>
-<a href="#favs">علاقه‌مندی‌ها</a>
-<a href="#join">کانال ما</a>
-</nav>
-<a class="btn-channel small" href="https://t.me/Music_Clip_Pro" target="_blank" rel="noopener">عضویت در کانال 📢</a>
+<div class="logo">🎧 موزیک کلیپ <span>Pro</span> 🎬</div>
+<nav class="nav"><a href="#home">خانه</a><a href="#results-section">جست‌وجو</a><a href="#favs">علاقه‌مندی‌ها</a><a href="#join">کانال روبیکا</a></nav>
+<a class="btn btn-rubika small" href="https://rubika.ir/Music_Clip_Pro" target="_blank" rel="noopener">عضویت در روبیکا 💜</a>
 </div>
 </header>
 <main id="home">
 <section class="hero container">
-<div class="hero-badge">نسخه حرفه‌ای • سریع • رایگان</div>
-<h1>🎧موزیک کلیپ Pro🎬</h1>
-<p class="subtitle">موزیک‌یاب حرفه‌ای | جست‌وجو کن، گوش بده، ببین و ذخیره کن</p>
+<div class="badge">نسخه سوپر حرفه‌ای • پلیر پیشرفته • اتصال به روبیکا</div>
+<h1>🎧 موزیک کلیپ Pro 🎬</h1>
+<p class="subtitle">جست‌وجوی حرفه‌ای آهنگ و موزیک‌ویدیو | پخش بی‌وقفه | ذخیره علاقه‌مندی | عضویت در کانال روبیکا</p>
 <div class="search-box">
-<input id="searchInput" type="text" placeholder="نام خواننده یا آهنگ... مثل شادمهر، ابی، هایده..." autocomplete="off">
+<input id="searchInput" type="text" placeholder="نام خواننده یا آهنگ... مثل شادمهر، ابی، هایده، گوگوش..." autocomplete="off">
 <button id="searchBtn">🔍 جست‌وجو</button>
 </div>
-<div class="tabs">
+<div class="toolbar">
 <button class="tab active" data-entity="musicTrack">🎵 آهنگ</button>
 <button class="tab" data-entity="musicVideo">🎬 موزیک‌ویدیو</button>
 <button class="tab" data-entity="all">✨ همه</button>
 </div>
-<div class="quick-tags">
-<button>شادمهر عقیلی</button>
-<button>ابی</button>
-<button>گوگوش</button>
-<button>هایده</button>
-<button>آرش</button>
-<button>Top Hits 2025</button>
+<div class="tools">
+<select id="sortSel"><option value="def">مرتب‌سازی: پیش‌فرض</option><option value="name">نام آهنگ</option><option value="artist">نام خواننده</option><option value="new">جدیدترین</option></select>
+<button id="viewBtn">🔳 نمایش: گرید</button>
+<button id="shufflePlay">🔀 پخش تصادفی نتایج</button>
 </div>
-<div class="hero-actions">
-<a class="btn-channel big" href="https://t.me/Music_Clip_Pro" target="_blank" rel="noopener">📢 عضویت در کانال Music_Clip_Pro</a>
-<p class="channel-note">آیدی کانال: Music_Clip_Pro@ | جدیدترین‌ها هر روز داخل کانال</p>
+<div class="quick">
+<button>شادمهر عقیلی</button><button>ابی</button><button>گوگوش</button><button>هایده</button><button>داریوش</button><button>آرش</button><button>اندی</button><button>Top Hits 2025</button>
+</div>
+<div><a class="btn btn-rubika big" href="https://rubika.ir/Music_Clip_Pro" target="_blank" rel="noopener">💜 عضویت در کانال روبیکا Music_Clip_Pro</a>
+<p class="muted" style="margin-top:8px">جدیدترین آهنگ‌ها، ریمیکس‌ها و کلیپ‌ها هر روز فقط در روبیکا منتشر می‌شود</p></div>
+<div class="features">
+<div class="feat"><b>⚡ جست‌وجوی آنی</b><span>هزاران آهنگ و موزیک‌ویدیو خارجی و ایرانی</span></div>
+<div class="feat"><b>🎧 پلیر حرفه‌ای</b><span>صف پخش، تکرار، پخش تصادفی، تنظیم صدا</span></div>
+<div class="feat"><b>❤️ علاقه‌مندی و تاریخچه</b><span>ذخیره خودکار در گوشی بدون ثبت‌نام</span></div>
+<div class="feat"><b>💜 اتصال به روبیکا</b><span>عضویت یک‌کلیکی + اشتراک‌گذاری در روبیکا</span></div>
 </div>
 </section>
 <section id="results-section" class="container">
-<div class="section-head">
-<h2 id="resultTitle">🔥 پیشنهادهای داغ</h2>
-<span id="resultCount"></span>
-</div>
+<div class="section-head"><h2 id="resultTitle">🔥 پیشنهادهای داغ</h2><span id="resultCount"></span></div>
 <div id="loading" class="loading hidden"><div class="spinner"></div><p>در حال جست‌وجو...</p></div>
 <div id="results" class="grid"></div>
 </section>
-<section id="favs" class="container">
-<div class="section-head">
-<h2>❤️ علاقه‌مندی‌های من</h2>
-<button id="clearFavs" class="ghost-btn">پاک کردن همه</button>
-</div>
-<div id="favList" class="grid"></div>
-<p id="favEmpty" class="empty">هنوز چیزی ذخیره نکردی! روی قلب 🤍 هر آهنگ بزن تا اینجا ذخیره شود.</p>
+<section id="favs" class="container two">
+<div><div class="section-head"><h2>❤️ علاقه‌مندی‌ها</h2><button id="clearFavs" class="cbtn">پاک کردن</button></div><div id="favList" class="grid"></div><p id="favEmpty" class="empty">هنوز چیزی ذخیره نکردی! روی 🤍 بزن.</p></div>
+<div><div class="section-head"><h2>🕘 تاریخچه پخش</h2><button id="clearHist" class="cbtn">پاک کردن</button></div><div id="histList" class="grid"></div><p id="histEmpty" class="empty">هنوز چیزی پخش نکردی.</p></div>
 </section>
-<section id="join" class="container join-card">
+<section id="join" class="container join">
 <div class="join-text">
-<h2>📢 هنوز عضو کانال نشدی؟</h2>
-<p>دانلود مستقیم، ریمیکس‌های جدید و کلیپ‌های ترند فقط داخل کانال منتشر می‌شود. همین الان عضو شو!</p>
-<ul>
-<li>✅ دانلود مستقیم و پرسرعت</li>
-<li>✅ بدون تبلیغ و کاملا رایگان</li>
-<li>✅ درخواست آهنگ اختصاصی</li>
-</ul>
-<a class="btn-channel big" href="https://t.me/Music_Clip_Pro" target="_blank" rel="noopener">🚀 عضویت در کانال تلگرام</a>
+<h2>💜 هنوز عضو کانال روبیکامون نشدی؟</h2>
+<p>دانلود مستقیم، ریمیکس داغ، کلیپ ترند و درخواست آهنگ اختصاصی فقط در روبیکا:</p>
+<ul><li>✅ دانلود پرسرعت و بدون تبلیغ</li><li>✅ کاملا رایگان و روزانه به‌روز</li><li>✅ درخواست آهنگ و پشتیبانی سریع</li></ul>
+<a class="btn btn-rubika big" href="https://rubika.ir/Music_Clip_Pro" target="_blank" rel="noopener">🚀 عضویت در کانال روبیکا</a>
+<div class="copybox"><code>https://rubika.ir/Music_Clip_Pro</code><button id="copyBtn">📋 کپی لینک</button></div>
 </div>
-<div class="join-visual">🎧<br>🎬</div>
+<div class="join-visual">💜<br>🎧<br>🎬</div>
 </section>
 </main>
+<div class="floating"><a href="https://rubika.ir/Music_Clip_Pro" target="_blank" rel="noopener">💜 عضویت در روبیکا</a></div>
 <div id="player" class="player hidden">
+<div class="p-top">
 <img id="pCover" src="" alt="کاور">
-<div class="p-info">
-<strong id="pTitle">-</strong>
-<span id="pArtist">-</span>
-</div>
-<audio id="audio" controls preload="none"></audio>
-<button id="pClose">✕</button>
-</div>
-<div id="videoModal" class="modal hidden">
-<div class="modal-box">
-<button id="vClose">✕ بستن</button>
-<video id="vPlayer" controls playsinline></video>
-<h3 id="vTitle"></h3>
+<div class="p-info"><strong id="pTitle">-</strong><span id="pArtist">-</span></div>
+<div class="eq"><i></i><i></i><i></i><i></i></div>
+<div class="ctrls">
+<button class="cbtn" id="shBtn" title="تصادفی">🔀</button>
+<button class="cbtn" id="prevBtn" title="قبلی">⏮</button>
+<button class="cbtn main" id="playPause" title="پخش/توقف">⏸</button>
+<button class="cbtn" id="nextBtn" title="بعدی">⏭</button>
+<button class="cbtn" id="repBtn" title="تکرار">🔁</button>
+<button class="cbtn" id="listBtn" title="صف پخش">📜</button>
+<button class="cbtn" id="pClose" title="بستن">✕</button>
 </div>
 </div>
-<footer>
-<p>© 2026 🎧موزیک کلیپ Pro🎬 — برای عاشقان موسیقی</p>
-<a href="https://t.me/Music_Clip_Pro" target="_blank" rel="noopener">عضویت در کانال Music_Clip_Pro@</a>
-</footer>
+<div class="progress"><span id="tCur">0:00</span><div id="bar"><div id="fill"></div></div><span id="tDur">0:30</span><input id="vol" type="range" min="0" max="1" step="0.05" value="0.9"></div>
+<audio id="audio" preload="none"></audio>
+<div id="queueList"></div>
+</div>
+<div id="videoModal" class="modal hidden"><div class="modal-box"><button id="vClose">✕ بستن</button><video id="vPlayer" controls playsinline></video><h3 id="vTitle"></h3><a class="btn btn-rubika" style="margin-top:10px" href="https://rubika.ir/Music_Clip_Pro" target="_blank" rel="noopener">💜 عضویت در کانال روبیکا</a></div></div>
+<div id="rubModal" class="modal hidden"><div class="modal-box"><h2>💜 به خانواده موزیک کلیپ Pro بپیوند!</h2><p class="muted">بیش از ده‌ها آهنگ و کلیپ جدید هر روز فقط در کانال روبیکا. عضو شو عقب نمونی!</p><br><a class="btn btn-rubika big" href="https://rubika.ir/Music_Clip_Pro" target="_blank" rel="noopener">🚀 عضویت در روبیکا</a><br><br><button id="rClose">فعلا نه</button></div></div>
+<footer><p>© 2026 🎧 موزیک کلیپ Pro 🎬 — برای عاشقان موسیقی</p><a href="https://rubika.ir/Music_Clip_Pro" target="_blank" rel="noopener">💜 rubika.ir/Music_Clip_Pro</a></footer>
 <script>
-const CHANNEL_URL = "https://t.me/Music_Clip_Pro";
-const searchInput = document.getElementById("searchInput");
-const searchBtn = document.getElementById("searchBtn");
-const resultsBox = document.getElementById("results");
-const resultTitle = document.getElementById("resultTitle");
-const resultCount = document.getElementById("resultCount");
-const loading = document.getElementById("loading");
-let currentEntity = "musicTrack";
-document.querySelectorAll(".tab").forEach(t => {
-t.onclick = () => {
-document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
-t.classList.add("active");
-currentEntity = t.dataset.entity;
-doSearch(searchInput.value.trim() || "persian pop");
-};
-});
-document.querySelectorAll(".quick-tags button").forEach(b => {
-b.onclick = () => { searchInput.value = b.textContent; doSearch(b.textContent); };
-});
-searchBtn.onclick = () => doSearch(searchInput.value.trim());
-searchInput.addEventListener("keydown", e => { if (e.key === "Enter") doSearch(searchInput.value.trim()); });
-async function doSearch(query) {
-if (!query) query = "persian pop";
-loading.classList.remove("hidden");
-resultsBox.innerHTML = "";
-resultTitle.textContent = "🔍 نتایج برای: " + query;
-try {
-let entities = currentEntity === "all"? "musicTrack,musicVideo": currentEntity;
-const res = await fetch("https://itunes.apple.com/search?term=" + encodeURIComponent(query) + "&media=music&entity=" + entities + "&limit=24&country=US");
-const data = await res.json();
-resultCount.textContent = data.resultCount + " نتیجه پیدا شد";
-if (!data.results.length) {
-resultsBox.innerHTML = "<p class='empty'>چیزی پیدا نشد! عبارت دیگری را امتحان کن.</p>";
-} else {
-data.results.forEach(item => resultsBox.appendChild(makeCard(item)));
-}
-} catch (e) {
-resultsBox.innerHTML = "<p class='empty'>خطا در اتصال! اینترنت را بررسی کن و دوباره تلاش کن.</p>";
-} finally {
-loading.classList.add("hidden");
-}
-}
-function makeCard(item) {
-const cover = (item.artworkUrl100 || "").replace("100x100bb", "600x600bb");
-const title = item.trackName || "بدون عنوان";
-const artist = item.artistName || "نامشخص";
-const album = item.collectionName || "";
-const div = document.createElement("div");
-div.className = "card";
-div.innerHTML = "<img loading='lazy' src='" + cover + "' alt='کاور'>" + "<div class='card-body'><h3>" + escapeHtml(title) + "</h3><p>" + escapeHtml(artist) + "</p>" + "<div class='card-actions'>" + "<button class='play-btn'>" + (item.kind === "music-video"? "▶️ پخش کلیپ": "▶️ پخش") + "</button>" + "<button class='fav-btn'>🤍</button>" + (item.previewUrl? "<a class='dl-btn' href='" + item.previewUrl + "' target='_blank' rel='noopener'>⬇️</a>": "") + "</div></div>";
-const favBtn = div.querySelector(".fav-btn");
-updateHeart(favBtn, title, artist);
-favBtn.onclick = () => toggleFav({ title, artist, album, cover, previewUrl: item.previewUrl || "", kind: item.kind || "" });
-div.querySelector(".play-btn").onclick = () => {
-if (item.kind === "music-video" && item.previewUrl) openVideo(item);
-else playAudio({ title, artist, cover, previewUrl: item.previewUrl });
-};
-return div;
-}
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-const player = document.getElementById("player");
-const audio = document.getElementById("audio");
-function playAudio(obj) {
-if (!obj.previewUrl) { alert("پیش‌نمایش این آهنگ موجود نیست!"); return; }
-document.getElementById("pTitle").textContent = obj.title;
-document.getElementById("pArtist").textContent = obj.artist;
-document.getElementById("pCover").src = obj.cover;
-audio.src = obj.previewUrl;
-player.classList.remove("hidden");
-audio.play();
-}
-document.getElementById("pClose").onclick = () => { audio.pause(); player.classList.add("hidden"); };
-const videoModal = document.getElementById("videoModal");
-const vPlayer = document.getElementById("vPlayer");
-function openVideo(item) {
-document.getElementById("vTitle").textContent = item.trackName + " - " + item.artistName;
-vPlayer.src = item.previewUrl;
-videoModal.classList.remove("hidden");
-vPlayer.play();
-}
-document.getElementById("vClose").onclick = () => { vPlayer.pause(); videoModal.classList.add("hidden"); };
-videoModal.onclick = e => { if (e.target === videoModal) { vPlayer.pause(); videoModal.classList.add("hidden"); } };
-function getFavs(){ try { return JSON.parse(localStorage.getItem("mclip_favs") || "[]"); } catch { return []; } }
-function saveFavs(f){ localStorage.setItem("mclip_favs", JSON.stringify(f)); renderFavs(); }
-function toggleFav(obj){
-let f = getFavs();
-const i = f.findIndex(x => x.title === obj.title && x.artist === obj.artist);
-if (i >= 0) f.splice(i,1); else f.unshift(obj);
-saveFavs(f);
-refreshHearts();
-}
-function updateHeart(btn, title, artist){
-const f = getFavs();
-btn.textContent = f.some(x => x.title === title && x.artist === artist)? "❤️": "🤍";
-}
-function refreshHearts(){ renderFavs(); }
-function renderFavs(){
-const f = getFavs();
-const box = document.getElementById("favList");
-box.innerHTML = "";
-document.getElementById("favEmpty").style.display = f.length? "none": "block";
-f.forEach(item => {
-const d = document.createElement("div");
-d.className = "card";
-d.innerHTML = "<img src='" + item.cover + "'><div class='card-body'><h3>" + escapeHtml(item.title) + "</h3><p>" + escapeHtml(item.artist) + "</p><div class='card-actions'><button class='play-btn'>▶️ پخش</button><button class='fav-btn'>❌</button></div></div>";
-d.querySelector(".play-btn").onclick = () => {
-if (item.kind === "music-video") { vPlayer.src = item.previewUrl; document.getElementById("vTitle").textContent = item.title; videoModal.classList.remove("hidden"); vPlayer.play(); }
-else playAudio(item);
-};
-d.querySelector(".fav-btn").onclick = () => toggleFav(item);
-box.appendChild(d);
-});
-}
-document.getElementById("clearFavs").onclick = () => { localStorage.removeItem("mclip_favs"); renderFavs(); };
-renderFavs();
-doSearch("persian pop");
+const CHANNEL_URL="https://rubika.ir/Music_Clip_Pro";
+const $=id=>document.getElementById(id);
+const searchInput=$("searchInput"),searchBtn=$("searchBtn"),resultsBox=$("results"),resultTitle=$("resultTitle"),resultCount=$("resultCount"),loading=$("loading"),sortSel=$("sortSel"),viewBtn=$("viewBtn");
+let currentEntity="musicTrack",allResults=[],queue=[],qIndex=-1,isShuffle=false,repMode=0;
+const audio=$("audio"),player=$("player");
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._x);t._x=setTimeout(()=>t.style.display="none",2200)}
+function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+document.querySelectorAll(".tab").forEach(t=>{t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));t.classList.add("active");currentEntity=t.dataset.entity;doSearch(searchInput.value.trim()||"persian pop")}});
+document.querySelectorAll(".quick button").forEach(b=>{b.onclick=()=>{searchInput.value=b.textContent;doSearch(b.textContent)}});
+searchBtn.onclick=()=>doSearch(searchInput.value.trim());
+searchInput.addEventListener("keydown",e=>{if(e.key==="Enter")doSearch(searchInput.value.trim())});
+sortSel.onchange=renderResults;
+viewBtn.onclick=()=>{resultsBox.classList.toggle("list");viewBtn.textContent=resultsBox.classList.contains("list")?"📃 نمایش: لیست":"🔳 نمایش: گرید"};
+$("shufflePlay").onclick=()=>{if(!allResults.length)return toast("اول جست‌وجو کن");isShuffle=true;$("shBtn").classList.add("on");playAt(Math.floor(Math.random()*queue.length))};
+async function doSearch(q){if(!q)q="persian pop";loading.classList.remove("hidden");resultsBox.innerHTML="";resultTitle.textContent="🔍 نتایج برای: "+q;try{let ent=currentEntity==="all"?"musicTrack,musicVideo":currentEntity;const r=await fetch("https://itunes.apple.com/search?term="+encodeURIComponent(q)+"&media=music&entity="+ent+"&limit=30&country=US");const d=await r.json();allResults=d.results||[];queue=allResults.map(n=>({title:n.trackName||"بدون عنوان",artist:n.artistName||"نامشخص",cover:(n.artworkUrl100||"").replace("100x100bb","600x600bb"),preview:n.previewUrl||"",kind:n.kind||"",release:n.releaseDate||"",album:n.collectionName||"",url:n.trackViewUrl||""}));resultCount.textContent=(d.resultCount||0)+" نتیجه";renderResults();renderQueue()}catch(e){resultsBox.innerHTML="<p class='empty'>خطا در اتصال! دوباره تلاش کن.</p>"}finally{loading.classList.add("hidden")}}
+function sorted(){let a=[...allResults];const v=sortSel.value;if(v==="name")a.sort((x,y)=>(x.trackName||"").localeCompare(y.trackName||""));if(v==="artist")a.sort((x,y)=>(x.artistName||"").localeCompare(y.artistName||""));if(v==="new")a.sort((x,y)=>new Date(y.releaseDate||0)-new Date(x.releaseDate||0));return a}
+function renderResults(){resultsBox.innerHTML="";const a=sorted();if(!a.length){resultsBox.innerHTML="<p class='empty'>چیزی پیدا نشد!</p>";return}a.forEach(item=>resultsBox.appendChild(makeCard(item)))}
+function makeCard(n){const cover=(n.artworkUrl100||"").replace("100x100bb","600x600bb");const title=n.trackName||"بدون عنوان",artist=n.artistName||"نامشخص";const div=document.createElement("div");div.className="card";const isV=n.kind==="music-video";div.innerHTML="<img loading='lazy' src='"+cover+"' alt='کاور'><div class='card-body'><h3>"+esc(title)+"</h3><p>"+esc(artist)+"</p><div class='meta'><span>"+(isV?"🎬 کلیپ":"🎵 آهنگ")+"</span><span>"+(n.releaseDate?new Date(n.releaseDate).getFullYear():"")+"</span></div><div class='row-btns'><button class='abtn play'>"+(isV?"▶️ پخش کلیپ":"▶️ پخش")+"</button><button class='abtn fav'>🤍</button><button class='abtn share'>↗️</button>"+(n.previewUrl?"<a class='abtn dl' href='"+n.previewUrl+"' target='_blank' rel='noopener'>⬇️</a>":"")+"<a class='abtn lyric' target='_blank' rel='noopener' href='https://www.google.com/search?q="+encodeURIComponent("lyrics "+artist+" "+title)+"'>📝 شعر</a></div></div>";const fb=div.querySelector(".fav");paintHeart(fb,title,artist);fb.onclick=()=>toggleFav({title,artist,cover,preview:n.previewUrl||"",kind:n.kind||"",album:n.collectionName||""});div.querySelector(".play").onclick=()=>{const idx=queue.findIndex(q=>q.title===title&&q.artist===artist);if(isV&&n.previewUrl)openVideo(n);else playAt(idx>=0?idx:0)};div.querySelector(".share").onclick=()=>shareSong(title,artist,n.previewUrl);return div}
+function shareSong(t,a,u){const txt="🎧 "+t+" - "+a+"\n💜 کانال روبیکا: "+CHANNEL_URL+(u?"\n🔗 "+u:"");if(navigator.share){navigator.share({title:t,text:txt}).catch(()=>{})}else{navigator.clipboard.writeText(txt).then(()=>toast("کپی شد! در روبیکا بفرست 💜")).catch(()=>toast("کپی نشد"))}}
+function playAt(i){if(!queue.length)return;if(i<0)i=0;if(i>=queue.length)i=0;qIndex=i;const s=queue[i];if(s.kind==="music-video"&&s.preview){openVideo({trackName:s.title,artistName:s.artist,previewUrl:s.preview});addHist(s);renderQueue();return}if(!s.preview){toast("پیش‌نمایش ندارد!");return}$("pTitle").textContent=s.title;$("pArtist").textContent=s.artist;$("pCover").src=s.cover;audio.src=s.preview;player.classList.remove("hidden");audio.play();addHist(s);renderQueue()}
+audio.onplay=()=>{player.classList.add("playing");$("playPause").textContent="⏸"};
+audio.onpause=()=>{player.classList.remove("playing");$("playPause").textContent="▶️"};
+$("playPause").onclick=()=>{if(audio.paused)audio.play();else audio.pause()};
+$("nextBtn").onclick=()=>{if(!queue.length)return;playAt(isShuffle?Math.floor(Math.random()*queue.length):(qIndex+1)%queue.length)};
+$("prevBtn").onclick=()=>{if(!queue.length)return;playAt((qIndex-1+queue.length)%queue.length)};
+$("shBtn").onclick=e=>{isShuffle=!isShuffle;e.target.classList.toggle("on",isShuffle);toast(isShuffle?"پخش تصادفی روشن":"پخش تصادفی خاموش")};
+$("repBtn").onclick=e=>{repMode=(repMode+1)%3;e.target.classList.toggle("on",repMode>0);e.target.textContent=repMode===2?"🔂": "🔁";toast(repMode===0?"تکرار خاموش":repMode===1?"تکرار همه":"تکرار یکی")};
+audio.onended=()=>{if(repMode===2){audio.currentTime=0;audio.play()}else if(repMode===1||qIndex<queue.length-1)$("nextBtn").click()};
+audio.ontimeupdate=()=>{if(audio.duration){$("fill").style.width=(audio.currentTime/audio.duration*100)+"%";$("tCur").textContent=fmt(audio.currentTime);$("tDur").textContent=fmt(audio.duration)}};
+function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+$("bar").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(audio.duration)audio.currentTime=((e.clientX-r.left)/r.width)*audio.duration};
+$("vol").oninput=e=>audio.volume=e.target.value;
+$("pClose").onclick=()=>{audio.pause();player.classList.add("hidden")};
+$("listBtn").onclick=()=>{const q=$("queueList");q.style.display=q.style.display==="block"?"none":"block"};
+function renderQueue(){const q=$("queueList");q.innerHTML="";queue.forEach((s,i)=>{const d=document.createElement("div");d.textContent=(i+1)+". "+s.title+" - "+s.artist;if(i===qIndex)d.className="cur";d.onclick=()=>playAt(i);q.appendChild(d)})}
+const vM=$("videoModal"),vP=$("vPlayer");
+function openVideo(n){$("vTitle").textContent=(n.trackName||"")+" - "+(n.artistName||"");vP.src=n.previewUrl;vM.classList.remove("hidden");vP.play()}
+$("vClose").onclick=()=>{vP.pause();vM.classList.add("hidden")};
+vM.onclick=e=>{if(e.target===vM){vP.pause();vM.classList.add("hidden")}};
+function getF(){try{return JSON.parse(localStorage.getItem("mclip_favs_v2")||"[]")}catch{return[]}}
+function getH(){try{return JSON.parse(localStorage.getItem("mclip_hist_v2")||"[]")}catch{return[]}}
+function toggleFav(o){let f=getF();const i=f.findIndex(x=>x.title===o.title&&x.artist===o.artist);if(i>=0){f.splice(i,1);toast("از علاقه‌مندی حذف شد")}else{f.unshift(o);toast("به علاقه‌مندی اضافه شد ❤️")}localStorage.setItem("mclip_favs_v2",JSON.stringify(f));renderFavs();document.querySelectorAll(".card").forEach(()=>{});location.hash="#favs"}
+function paintHeart(b,t,a){b.textContent=getF().some(x=>x.title===t&&x.artist===a)?"❤️":"🤍"}
+function renderFavs(){const f=getF(),box=$("favList");box.innerHTML="";$("favEmpty").style.display=f.length?"none":"block";f.forEach(s=>box.appendChild(histCard(s,true)))}
+function addHist(s){let h=getH();h=h.filter(x=>!(x.title===s.title&&x.artist===s.artist));h.unshift(s);h=h.slice(0,20);localStorage.setItem("mclip_hist_v2",JSON.stringify(h));renderHist()}
+function renderHist(){const h=getH(),box=$("histList");box.innerHTML="";$("histEmpty").style.display=h.length?"none":"block";h.forEach(s=>box.appendChild(histCard(s,false)))}
+function histCard(s,isF){const d=document.createElement("div");d.className="card";d.innerHTML="<img src='"+s.cover+"'><div class='card-body'><h3>"+esc(s.title)+"</h3><p>"+esc(s.artist)+"</p><div class='row-btns'><button class='abtn play'>▶️</button><button class='abtn fav'>"+(isF?"❌":"🤍")+"</button></div></div>";d.querySelector(".play").onclick=()=>{const i=queue.findIndex(q=>q.title===s.title&&q.artist===s.artist);if(i>=0)playAt(i);else{queue.unshift(s);playAt(0)}};d.querySelector(".fav").onclick=()=>toggleFav(s);return d}
+$("clearFavs").onclick=()=>{localStorage.removeItem("mclip_favs_v2");renderFavs()};
+$("clearHist").onclick=()=>{localStorage.removeItem("mclip_hist_v2");renderHist()};
+$("copyBtn").onclick=()=>{navigator.clipboard.writeText(CHANNEL_URL).then(()=>toast("لینک روبیکا کپی شد 💜")).catch(()=>toast(CHANNEL_URL))};
+setTimeout(()=>{if(!localStorage.getItem("mclip_rub_d"))$("rubModal").classList.remove("hidden")},12000);
+$("rClose").onclick=()=>{localStorage.setItem("mclip_rub_d","1");$("rubModal").classList.add("hidden")};
+renderFavs();renderHist();doSearch("persian pop");
 </script>
 </body>
 </html>
