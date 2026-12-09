@@ -3,234 +3,532 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100d20">
-<title>موزیک کلیپ Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+
+<title>موزیک کلیپ Pro | جست‌وجو و کشف موسیقی</title>
+<meta name="description" content="موزیک کلیپ Pro؛ جست‌وجوی آهنگ با نام خواننده، عنوان و آلبوم، کشف موسیقی، پیش‌نمایش آهنگ و دسترسی به کانال رسمی روبیکا.">
+<meta name="keywords" content="موزیک کلیپ, جستجوی آهنگ, پیدا کردن آهنگ, موسیقی, آهنگ جدید, Music Clip Pro, روبیکا">
+<meta name="author" content="Music Clip Pro">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hondacdi764.github.io/music-clip-pro/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="موزیک کلیپ Pro">
+<meta property="og:description" content="جست‌وجو و کشف موسیقی با ظاهری مشکی و طلایی.">
+<meta property="og:url" content="https://hondacdi764.github.io/music-clip-pro/">
+<meta property="og:site_name" content="موزیک کلیپ Pro">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"موزیک کلیپ Pro",
+  "alternateName":"Music Clip Pro",
+  "url":"https://hondacdi764.github.io/music-clip-pro/",
+  "inLanguage":"fa",
+  "description":"جست‌وجو و کشف موسیقی با نام آهنگ، خواننده و آلبوم."
+}
+</script>
+
 <style>
-:root {
-  --bg:#100d20; --panel:#1b1630; --text:#fff;
-  --muted:#aaa2bd; --accent:#a879ff; --line:#34284c;
+:root{
+ --bg:#080808;
+ --panel:#121212;
+ --panel2:#1b1b1b;
+ --gold:#d6ad55;
+ --gold2:#f5d98b;
+ --text:#f7f3e9;
+ --muted:#aaa49a;
+ --line:#393020;
+ --green:#42c99a;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0;background:radial-gradient(circle at top,#30204d,var(--bg) 55%);
-  color:var(--text);font-family:Tahoma,Arial,sans-serif;
-  min-height:100vh
+ margin:0;background:
+ radial-gradient(ellipse at 50% -15%,#403017 0%,transparent 42%),
+ var(--bg);
+ color:var(--text);font-family:Tahoma,Arial,sans-serif;
+ min-height:100vh;
 }
-header{padding:25px 16px;text-align:center}
-.logo{font-size:27px;font-weight:bold}
-header p{color:var(--muted);font-size:13px}
-main{width:min(720px,94%);margin:auto;padding-bottom:45px}
+button,input{font-family:inherit}
+button{cursor:pointer}
+a{color:var(--gold2)}
+header{
+ padding:27px 15px 20px;text-align:center;
+ border-bottom:1px solid #302719;
+ background:linear-gradient(180deg,#17130d,transparent);
+}
+.logo{
+ font-size:26px;font-weight:900;
+ color:var(--gold2);
+ text-shadow:0 0 22px #d6ad5544;
+}
+.subtitle{font-size:12px;color:var(--muted);margin-top:10px}
+.container{width:min(820px,94%);margin:auto;padding:16px 0 35px}
+.hero{
+ padding:25px 18px;text-align:center;border-radius:22px;
+ background:linear-gradient(135deg,#211a0d,#111);
+ border:1px solid var(--line);margin-bottom:15px;
+}
+.hero h1{font-size:20px;margin:0 0 10px;color:var(--gold2)}
+.hero p{font-size:12px;color:var(--muted);line-height:2;margin:0}
 .card{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:20px;padding:18px;margin:14px 0;
-  box-shadow:0 12px 35px #0003
+ background:linear-gradient(145deg,#171717,#101010);
+ border:1px solid var(--line);border-radius:19px;
+ padding:17px;margin:14px 0;
+ box-shadow:0 12px 35px #0005;
 }
-h2{font-size:17px;margin:0 0 15px}
-input,button,select{
-  font-family:inherit;font-size:14px;border-radius:12px;
+h2{font-size:16px;margin:0 0 15px;color:var(--gold2)}
+h3{font-size:14px;color:var(--gold2)}
+p{line-height:2}
+.muted{color:var(--muted);font-size:11px;line-height:2}
+input{
+ width:100%;background:#090909;color:white;
+ border:1px solid #4b3b20;border-radius:12px;
+ padding:14px;font-size:13px;outline:none;
 }
-input[type=text],input[type=url]{
-  width:100%;padding:14px;background:#100d20;
-  color:white;border:1px solid var(--line);outline:none
-}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 2px #d6ad5520}
 button{
-  border:0;padding:13px 17px;background:var(--accent);
-  color:white;font-weight:bold;cursor:pointer
+ background:linear-gradient(135deg,#f1d48b,#b78936);
+ color:#17120a;border:0;border-radius:12px;
+ padding:13px 16px;font-weight:bold;font-size:12px;
 }
-button:disabled{opacity:.5}
-.primary{width:100%;margin-top:10px}
-.row{display:flex;gap:8px}
-.row input{flex:1;min-width:0}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{
+ background:#242018;color:var(--gold2);
+ border:1px solid #594526;
+}
+.outline{
+ background:transparent;color:var(--gold2);
+ border:1px solid var(--gold);
+}
+.searchrow{display:flex;gap:8px}
+.searchrow input{flex:1;min-width:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{flex:1;min-width:110px}
+.tabs .active{box-shadow:0 0 15px #d6ad5533}
+.status{font-size:12px;color:var(--muted);line-height:2;margin:12px 0}
 .result{
-  display:flex;align-items:center;gap:12px;
-  padding:12px 0;border-bottom:1px solid var(--line)
+ display:flex;gap:12px;align-items:center;
+ border-bottom:1px solid #30291e;padding:13px 0;
 }
 .result:last-child{border:0}
 .cover{
-  width:58px;height:58px;border-radius:12px;
-  object-fit:cover;background:#30234a
+ width:62px;height:62px;flex-shrink:0;
+ object-fit:cover;border-radius:12px;background:#282116;
 }
-.song{flex:1;min-width:0}
-.song b{display:block;font-size:14px}
-.song small{color:var(--muted);display:block;margin-top:6px}
-.song a{color:#d8c4ff}
-audio{width:100%;margin-top:8px}
-.muted{color:var(--muted);font-size:12px;line-height:2}
-.filebox{
-  border:1px dashed #8063b5;border-radius:15px;
-  padding:20px;text-align:center
+.info{flex:1;min-width:0}
+.info b{display:block;font-size:13px;line-height:1.8}
+.info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.actions button{font-size:10px;padding:8px 10px}
+audio{width:100%;height:34px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{
+ background:#1b1914;border:1px solid #40331f;
+ padding:15px 10px;border-radius:15px;text-align:center;
 }
-.filebox input{max-width:100%;margin-top:12px}
-#status{white-space:pre-wrap;line-height:2;font-size:13px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-a{color:#d8c4ff}
-.pills{display:flex;gap:8px;flex-wrap:wrap}
-.pills button{background:#30234a}
-select{padding:10px;background:#100d20;color:white;border:1px solid var(--line)}
+.tile .emoji{font-size:24px}
+.tile b{display:block;color:var(--gold2);font-size:12px;margin:8px 0}
+.tile button{width:100%}
+.goldline{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:15px 0}
+.joinbox{
+ background:linear-gradient(140deg,#241c0e,#111);
+ border:1px solid #80632f;border-radius:16px;padding:17px;
+ text-align:center;
+}
+.joinicon{font-size:34px}
+.joinbutton{
+ display:block;text-decoration:none;text-align:center;
+ background:linear-gradient(135deg,#f3d88e,#b98735);
+ color:#17120a;padding:15px;border-radius:13px;
+ font-size:14px;font-weight:bold;margin:13px 0;
+}
+.checkrow{
+ display:flex;gap:9px;align-items:flex-start;
+ color:var(--muted);font-size:12px;line-height:1.8;
+ margin:13px 0;
+}
+.checkrow input{width:18px;height:18px;accent-color:var(--gold);flex-shrink:0}
+.notice{
+ background:#211b10;border:1px solid #574326;
+ border-radius:12px;padding:12px;color:#d9c99f;
+ font-size:11px;line-height:2;
+}
+.themebuttons{display:flex;gap:8px}
+.themebuttons button{flex:1}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:11px;line-height:2}
+.hidden{display:none!important}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
+
 <body>
 <header>
-  <div class="logo">『🎧』موزیک کلیپ Pro『🎬』</div>
-  <p>موسیقی مورد علاقه‌ات را پیدا کن</p>
+ <div class="logo">『🎧』موزیک کلیپ Pro『🎬』</div>
+ <div class="subtitle">BLACK & GOLD · MUSIC DISCOVERY</div>
 </header>
 
-<main>
-  <section class="card">
-    <h2>🎵 جست‌وجوی آهنگ</h2>
-    <div class="row">
-      <input id="query" type="text" placeholder="نام آهنگ یا خواننده را بنویس...">
-      <button onclick="searchMusic()">جستجو</button>
-    </div>
-    <p class="muted">جست‌وجو در فهرست موسیقی iTunes انجام می‌شود.</p>
-    <div id="results"></div>
-  </section>
+<main class="container">
 
-  <section class="card">
-    <h2>🎬 تشخیص آهنگ از روی کلیپ</h2>
-    <div class="filebox">
-      <div>فایل ویدیو یا صوتی خود را انتخاب کن</div>
-      <input id="mediaFile" type="file" accept="audio/*,video/*">
-      <button class="primary" onclick="recognizeMusic()">شناسایی آهنگ</button>
-    </div>
-    <div id="status" class="muted">هنوز فایلی انتخاب نشده است.</div>
-    <div id="recognized"></div>
-    <p class="muted">برای شناسایی واقعی، سرور تشخیص موسیقی باید راه‌اندازی شده باشد.</p>
-  </section>
+<section class="hero">
+ <h1>دنیای موسیقی در یک جست‌وجو</h1>
+ <p>آهنگ مورد علاقه‌ات را پیدا کن، پیش‌نمایش گوش بده و موسیقی‌های تازه کشف کن.</p>
+</section>
 
-  <section class="card">
-    <h2>🔗 جست‌وجو با لینک پست روبیکا</h2>
-    <input id="rubikaLink" type="url" placeholder="لینک پست روبیکا را وارد کن">
-    <button class="primary" onclick="openRubika()">باز کردن لینک پست</button>
-    <p class="muted">این بخش لینک را باز می‌کند؛ محتوای خصوصی یا محدود روبیکا را استخراج نمی‌کند.</p>
-  </section>
+<section class="card" id="searchSection">
+ <h2>⌕ جست‌وجوی هوشمند موسیقی</h2>
+ <div class="tabs">
+  <button id="songTab" class="active" onclick="setMode('song')">نام آهنگ و خواننده</button>
+  <button id="lyricsTab" class="secondary" onclick="setMode('lyrics')">عبارت و اطلاعات آهنگ</button>
+ </div>
+ <div class="searchrow">
+  <input id="query" type="search" placeholder="نام آهنگ یا خواننده را بنویس..." autocomplete="off">
+  <button onclick="searchMusic()">جست‌وجو</button>
+ </div>
+ <div class="muted" id="hint">نام آهنگ، خواننده یا آلبوم را وارد کن.</div>
+ <div class="status" id="status" aria-live="polite"></div>
+ <div id="results"></div>
+</section>
 
-  <section class="card">
-    <h2>💜 کانال رسمی ما</h2>
-    <p class="muted">برای دیدن کلیپ‌ها و موزیک‌های جدید عضو کانال شو.</p>
-    <a href="https://rubika.ir/Music_Clip_Pro" target="_blank" rel="noopener">
-      <button class="primary">عضویت در کانال روبیکا</button>
-    </a>
-  </section>
+<section class="card">
+ <h2>⭐ امکانات شخصی</h2>
+ <div class="grid">
+  <div class="tile">
+   <div class="emoji">❤️</div><b>علاقه‌مندی‌ها</b>
+   <button class="secondary" onclick="showFavorites()">نمایش</button>
+  </div>
+  <div class="tile">
+   <div class="emoji">🕘</div><b>تاریخچه جست‌وجو</b>
+   <button class="secondary" onclick="showHistory()">نمایش</button>
+  </div>
+  <div class="tile">
+   <div class="emoji">🎵</div><b>جست‌وجوی آهنگ</b>
+   <button class="secondary" onclick="goSearch('song')">شروع</button>
+  </div>
+  <div class="tile">
+   <div class="emoji">🔎</div><b>جست‌وجوی عبارت</b>
+   <button class="secondary" onclick="goSearch('lyrics')">شروع</button>
+  </div>
+ </div>
+ <div id="personal"></div>
+</section>
 
-  <section class="card">
-    <h2>🎨 انتخاب ظاهر سایت</h2>
-    <div class="pills">
-      <button onclick="setTheme('purple')">بنفش</button>
-      <button onclick="setTheme('blue')">آبی</button>
-      <button onclick="setTheme('red')">قرمز</button>
-      <button onclick="setTheme('green')">سبز</button>
-    </div>
-  </section>
+<section class="card" id="membership">
+ <h2>👑 عضویت در کانال رسمی</h2>
+ <div class="joinbox">
+  <div class="joinicon">🎧</div>
+  <h3>به خانواده موزیک کلیپ بپیوند</h3>
+  <p class="muted">برای دریافت کلیپ‌ها، موسیقی‌ها و مطالب تازه وارد کانال رسمی شو.</p>
+  <a class="joinbutton" href="https://rubika.ir/Music_Clip_Pro" target="_blank" rel="noopener">
+   ورود و عضویت در کانال روبیکا
+  </a>
+  <label class="checkrow">
+   <input type="checkbox" id="joinedCheck">
+   <span>من وارد کانال شدم و عضویتم را تأیید می‌کنم.</span>
+  </label>
+  <button class="outline" style="width:100%" onclick="confirmJoin()">تأیید عضویت من</button>
+  <div id="joinStatus" class="status"></div>
+ </div>
+ <div class="notice" style="margin-top:12px">
+  توجه: این تأیید در مرورگر همین دستگاه ذخیره می‌شود و عضویت واقعی را از روبیکا استعلام نمی‌کند.
+ </div>
+</section>
+
+<section class="card">
+ <h2>📌 جست‌وجو با لینک پست روبیکا</h2>
+ <input id="rubikaLink" type="url" placeholder="لینک پست روبیکا را وارد کن">
+ <button style="width:100%;margin-top:10px" onclick="openRubika()">باز کردن پست</button>
+ <p class="muted">این ابزار لینک عمومی را باز می‌کند؛ محتوای خصوصی را استخراج نمی‌کند.</p>
+</section>
+
+<section class="card">
+ <h2>🎨 ظاهر سایت</h2>
+ <div class="themebuttons">
+  <button onclick="setGold()">مشکی طلایی</button>
+  <button class="secondary" onclick="setSilver()">مشکی نقره‌ای</button>
+ </div>
+</section>
+
+<section class="card">
+ <h2>درباره موزیک کلیپ Pro</h2>
+ <p class="muted">
+  موزیک کلیپ Pro بستری برای جست‌وجو و کشف موسیقی است.
+  کاربران می‌توانند نام آهنگ، خواننده یا اطلاعات مربوط به موسیقی را جست‌وجو کنند،
+  پیش‌نمایش برخی آهنگ‌ها را بشنوند و به کانال رسمی روبیکا دسترسی داشته باشند.
+ </p>
+ <div class="goldline"></div>
+ <button class="outline" onclick="shareSite()">اشتراک‌گذاری سایت</button>
+</section>
+
 </main>
 
-<footer>موزیک کلیپ Pro · تجربه‌ای برای عاشقان موسیقی 🎧</footer>
+<footer>
+ 『🎧』موزیک کلیپ Pro『🎬』<br>
+ موسیقی را پیدا کن، حسش کن.
+</footer>
 
 <script>
-// آدرس سرور را بعد از راه‌اندازی جایگزین کن.
-// نمونه: https://your-service.onrender.com
-const API_BASE = "https://YOUR-BACKEND-URL";
+"use strict";
 
-async function searchMusic(){
-  const q=document.getElementById("query").value.trim();
-  const box=document.getElementById("results");
-  if(!q){box.textContent="نام آهنگ یا خواننده را وارد کن.";return}
-  box.textContent="در حال جست‌وجو...";
-  try{
-    const url="https://itunes.apple.com/search?term="+encodeURIComponent(q)+"&entity=song&limit=15";
-    const response=await fetch(url);
-    const data=await response.json();
-    box.innerHTML="";
-    if(!data.results.length){box.textContent="نتیجه‌ای پیدا نشد.";return}
-    data.results.forEach(item=>{
-      const div=document.createElement("div");
-      div.className="result";
-      const img=document.createElement("img");
-      img.className="cover";
-      img.src=item.artworkUrl100||"";
-      img.alt="تصویر آلبوم";
-      const info=document.createElement("div");
-      info.className="song";
-      const title=document.createElement("b");
-      title.textContent=item.trackName||"بدون نام";
-      const artist=document.createElement("small");
-      artist.textContent=item.artistName||"";
-      info.append(title,artist);
-      if(item.previewUrl){
-        const audio=document.createElement("audio");
-        audio.controls=true;
-        audio.src=item.previewUrl;
-        info.appendChild(audio);
-      }
-      div.append(img,info);
-      box.appendChild(div);
-    });
-  }catch(e){box.textContent="خطا در اتصال. اینترنت را بررسی کن."}
+const $ = id => document.getElementById(id);
+let mode = "song";
+let lastResults = [];
+
+function setMode(value){
+ mode = value;
+ $("songTab").className = value==="song" ? "active" : "secondary";
+ $("lyricsTab").className = value==="lyrics" ? "active" : "secondary";
+ $("query").placeholder = value==="song"
+  ? "نام آهنگ، خواننده یا آلبوم..."
+  : "عبارت یا کلمات مرتبط با آهنگ...";
+ $("hint").textContent = value==="song"
+  ? "جست‌وجو در فهرست موسیقی."
+  : "جست‌وجو در اطلاعات آهنگ‌های بانک LRCLIB؛ نه متن کامل ترانه.";
+ $("query").focus();
 }
 
-async function recognizeMusic(){
-  const file=document.getElementById("mediaFile").files[0];
-  const status=document.getElementById("status");
-  const output=document.getElementById("recognized");
-  output.innerHTML="";
-  if(!file){status.textContent="اول یک فایل صوتی یا ویدیویی انتخاب کن.";return}
-  if(file.size>25*1024*1024){status.textContent="حجم فایل باید کمتر از ۲۵ مگابایت باشد.";return}
-  if(API_BASE.includes("YOUR-BACKEND-URL")){
-    status.textContent="سرور هنوز تنظیم نشده است. ابتدا فایل server.js را راه‌اندازی کن و آدرس سرور را در کد قرار بده.";
-    return;
+function goSearch(value){
+ setMode(value);
+ $("searchSection").scrollIntoView({behavior:"smooth"});
+}
+
+function getStore(key){
+ try{return JSON.parse(localStorage.getItem(key)||"[]")}
+ catch(e){return []}
+}
+
+function saveHistory(q){
+ let h=getStore("mcp_history");
+ h=h.filter(x=>x!==q);
+ h.unshift(q);
+ localStorage.setItem("mcp_history",JSON.stringify(h.slice(0,15)));
+}
+
+function getFavorites(){return getStore("mcp_favorites")}
+
+function safeHttps(url){
+ try{
+  const u=new URL(url);
+  return u.protocol==="https:" ? u.href : "";
+ }catch(e){return ""}
+}
+
+function createResult(item){
+ const row=document.createElement("div");
+ row.className="result";
+
+ const img=document.createElement("img");
+ img.className="cover";
+ img.alt="تصویر آلبوم";
+ img.src=safeHttps(item.image);
+ img.onerror=()=>{img.style.visibility="hidden"};
+
+ const info=document.createElement("div");
+ info.className="info";
+
+ const title=document.createElement("b");
+ title.textContent=item.title||"آهنگ بدون نام";
+
+ const artist=document.createElement("small");
+ artist.textContent=item.artist||"خواننده نامشخص";
+
+ info.append(title,artist);
+
+ if(item.preview){
+  const audio=document.createElement("audio");
+  audio.controls=true;
+  audio.preload="none";
+  audio.src=safeHttps(item.preview);
+  info.append(audio);
+ }
+
+ const actions=document.createElement("div");
+ actions.className="actions";
+
+ const favorite=document.createElement("button");
+ favorite.className="secondary";
+ const saved=getFavorites().some(x=>x.key===item.key);
+ favorite.textContent=saved?"❤️ ذخیره‌شده":"♡ افزودن به علاقه‌مندی‌ها";
+ favorite.onclick=()=>toggleFavorite(item);
+ actions.append(favorite);
+
+ if(item.url){
+  const link=document.createElement("button");
+  link.className="secondary";
+  link.textContent="صفحه آهنگ";
+  link.onclick=()=>window.open(safeHttps(item.url),"_blank","noopener");
+  actions.append(link);
+ }
+
+ info.append(actions);
+ row.append(img,info);
+ return row;
+}
+
+function render(items){
+ lastResults=items;
+ const box=$("results");
+ box.innerHTML="";
+ if(!items.length){
+  box.textContent="نتیجه‌ای پیدا نشد. عبارت دیگری امتحان کن.";
+  return;
+ }
+ items.forEach(item=>box.appendChild(createResult(item)));
+}
+
+function toggleFavorite(item){
+ let fav=getFavorites();
+ if(fav.some(x=>x.key===item.key)){
+  fav=fav.filter(x=>x.key!==item.key);
+ }else{
+  fav.unshift(item);
+ }
+ localStorage.setItem("mcp_favorites",JSON.stringify(fav));
+ if($("personal").dataset.view==="favorites")showFavorites();
+ else render(lastResults);
+}
+
+async function searchMusic(){
+ const q=$("query").value.trim();
+ if(!q){$("status").textContent="عبارت جست‌وجو را بنویس.";return}
+ if(q.length<2){$("status").textContent="حداقل دو حرف وارد کن.";return}
+
+ $("status").textContent="در حال جست‌وجو...";
+ $("results").innerHTML="";
+ saveHistory((mode==="song"?"آهنگ: ":"عبارت: ")+q);
+
+ try{
+  let items=[];
+  if(mode==="song"){
+   const url="https://itunes.apple.com/search?term="+encodeURIComponent(q)+"&entity=song&limit=25";
+   const response=await fetch(url);
+   if(!response.ok)throw new Error("سرویس جست‌وجوی آهنگ پاسخ نداد.");
+   const data=await response.json();
+
+   items=(data.results||[]).map(x=>({
+    key:"itunes-"+x.trackId,
+    title:x.trackName,
+    artist:x.artistName,
+    image:x.artworkUrl100,
+    preview:x.previewUrl,
+    url:x.trackViewUrl
+   }));
+  }else{
+   const url="https://lrclib.net/api/search?q="+encodeURIComponent(q);
+   const response=await fetch(url);
+   if(response.status===429)throw new Error("تعداد جست‌وجو زیاد است؛ کمی بعد دوباره امتحان کن.");
+   if(!response.ok)throw new Error("سرویس اطلاعات موسیقی موقتاً در دسترس نیست.");
+   const data=await response.json();
+
+   items=(Array.isArray(data)?data:[]).map(x=>({
+    key:"lrclib-"+x.id,
+    title:x.trackName||x.name,
+    artist:x.artistName,
+    image:"",
+    preview:"",
+    url:"https://lrclib.net"
+   }));
   }
-  status.textContent="در حال ارسال فایل و شناسایی آهنگ...";
-  const form=new FormData();
-  form.append("media",file);
-  try{
-    const response=await fetch(API_BASE.replace(/\/$/,"")+"/api/recognize",{
-      method:"POST",body:form
-    });
-    const data=await response.json();
-    if(!response.ok)throw new Error(data.error||"خطا در شناسایی");
-    if(!data.title){status.textContent="آهنگی شناسایی نشد.";return}
-    status.textContent="آهنگ پیدا شد:";
-    const div=document.createElement("div");
-    div.className="result";
-    const info=document.createElement("div");
-    info.className="song";
-    const title=document.createElement("b");
-    title.textContent=data.title;
-    const artist=document.createElement("small");
-    artist.textContent=data.artist||"نام خواننده مشخص نیست";
-    info.append(title,artist);
-    div.appendChild(info);
-    output.appendChild(div);
-  }catch(e){status.textContent="خطا: "+e.message}
+
+  $("status").textContent="تعداد نتایج پیدا شده: "+items.length;
+  render(items);
+ }catch(error){
+  $("status").textContent=error.message+" اتصال اینترنت را بررسی کن.";
+ }
+}
+
+function showFavorites(){
+ const box=$("personal");
+ box.dataset.view="favorites";
+ box.innerHTML="<div class='goldline'></div><h3>❤️ آهنگ‌های ذخیره‌شده</h3>";
+ const fav=getFavorites();
+ if(!fav.length){box.append("هنوز آهنگی ذخیره نکرده‌ای.");return}
+ fav.forEach(x=>box.appendChild(createResult(x)));
+}
+
+function showHistory(){
+ const box=$("personal");
+ box.dataset.view="history";
+ box.innerHTML="<div class='goldline'></div><h3>🕘 تاریخچه جست‌وجو</h3>";
+ const history=getStore("mcp_history");
+ if(!history.length){box.append("تاریخچه خالی است.");return}
+ history.forEach(q=>{
+  const b=document.createElement("button");
+  b.className="secondary";
+  b.style.margin="4px";
+  b.textContent=q;
+  b.onclick=()=>{
+   const lyrics=q.startsWith("عبارت: ");
+   setMode(lyrics?"lyrics":"song");
+   $("query").value=q.replace(/^(آهنگ|عبارت): /,"");
+   searchMusic();
+   goSearch(lyrics?"lyrics":"song");
+  };
+  box.append(b);
+ });
+ const clear=document.createElement("button");
+ clear.className="outline";
+ clear.style.margin="5px";
+ clear.textContent="پاک کردن تاریخچه";
+ clear.onclick=()=>{
+  localStorage.removeItem("mcp_history");
+  showHistory();
+ };
+ box.append(clear);
 }
 
 function openRubika(){
-  const value=document.getElementById("rubikaLink").value.trim();
-  try{
-    const url=new URL(value);
-    if(url.protocol!=="https:"||!["rubika.ir","www.rubika.ir"].includes(url.hostname)){
-      alert("لطفاً لینک معتبر روبیکا وارد کن.");return;
-    }
-    window.open(url.href,"_blank","noopener");
-  }catch(e){alert("لینک واردشده معتبر نیست.")}
+ const value=$("rubikaLink").value.trim();
+ try{
+  const u=new URL(value);
+  if(u.protocol!=="https:"||!["rubika.ir","www.rubika.ir"].includes(u.hostname)){
+   alert("لینک معتبر روبیکا وارد کن.");return;
+  }
+  window.open(u.href,"_blank","noopener");
+ }catch(e){alert("لینک واردشده معتبر نیست.");}
 }
 
-function setTheme(theme){
-  const themes={
-    purple:["#100d20","#1b1630","#a879ff"],
-    blue:["#081522","#10263b","#32a8ff"],
-    red:["#1c0c14","#301522","#ff5478"],
-    green:["#091a16","#142b22","#35c991"]
-  };
-  const t=themes[theme];
-  document.documentElement.style.setProperty("--bg",t[0]);
-  document.documentElement.style.setProperty("--panel",t[1]);
-  document.documentElement.style.setProperty("--accent",t[2]);
+function confirmJoin(){
+ if(!$("joinedCheck").checked){
+  $("joinStatus").textContent="ابتدا گزینه تأیید را علامت بزن.";
+  return;
+ }
+ localStorage.setItem("mcp_join_confirmed","yes");
+ $("joinStatus").textContent="تأیید شما در همین مرورگر ذخیره شد. عضویت واقعی از روبیکا بررسی نشده است.";
 }
-document.getElementById("query").addEventListener("keydown",e=>{
-  if(e.key==="Enter")searchMusic();
+
+function setGold(){
+ document.documentElement.style.setProperty("--gold","#d6ad55");
+ document.documentElement.style.setProperty("--gold2","#f5d98b");
+ localStorage.setItem("mcp_theme","gold");
+}
+function setSilver(){
+ document.documentElement.style.setProperty("--gold","#b9c0cc");
+ document.documentElement.style.setProperty("--gold2","#edf0f5");
+ localStorage.setItem("mcp_theme","silver");
+}
+
+function shareSite(){
+ const url="https://hondacdi764.github.io/music-clip-pro/";
+ if(navigator.share){
+  navigator.share({title:"موزیک کلیپ Pro",text:"جست‌وجوی موسیقی",url}).catch(()=>{});
+ }else if(navigator.clipboard){
+  navigator.clipboard.writeText(url).then(()=>alert("لینک سایت کپی شد."));
+ }else{prompt("لینک سایت:",url)}
+}
+
+$("query").addEventListener("keydown",e=>{
+ if(e.key==="Enter")searchMusic();
 });
+
+if(localStorage.getItem("mcp_theme")==="silver")setSilver();
+if(localStorage.getItem("mcp_join_confirmed")==="yes"){
+ $("joinStatus").textContent="تأیید قبلی در این مرورگر ذخیره شده است.";
+}
 </script>
 </body>
 </html>
+
